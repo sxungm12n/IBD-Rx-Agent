@@ -166,7 +166,7 @@ python3 STAGE1/make_a.py
 
 - 보고 점수는 `graded_v21.jsonl`(채점 1회분)에서 계산한다. 답은 1회 측정이다.
 - A형 본 점수 101문항 중 74문항은 3회 채점이 있다. 3회 판정이 모두 같은 문항: 기본 AI 71/74, 에이전트 74/74. 3회 다수결로 바꿔도 본 점수는 기본 AI 0.441 → 0.436, 에이전트 0.807 → 0.807.
-- 2026-11-12에 고친 A형 27문항(본 점수 기준)과 A2형 38문항은 아직 채점 1회뿐이다. 반복 측정 때 함께 맞춘다.
+- 2026-11-12에 고친 A형 27문항(본 점수 기준)과 A2형 38문항은 채점 1회뿐이다. 2026-11-29 결정: 반복 측정(채점 반복·답 다시 받기)은 하지 않고 1회 측정 결과를 보고하며, 이를 한계로 적는다.
 
 ## 4. 검수표 (API 없음)
 
@@ -174,7 +174,7 @@ python3 STAGE1/make_a.py
 | --- | --- | --- |
 | `make_review_xlsx.py` | `python3 STAGE1/make_review_xlsx.py STAGE1 STAGE1/output/검수표_임상의.xlsx` | 임상의 문항 검수표(380행 + 결정 20행). 모델 답은 넣지 않는다 |
 | `make_csv_review.py` | `python3 STAGE1/make_csv_review.py STAGE1 <가이드북.pdf> <out.xlsx>` | CSV ↔ PDF 원문 대조표 (openpyxl, pypdf 필요) |
-| `make_judge_check.py` | `build --runs … --items … --out … --key …` / `score <key.json> <임상의1.xlsx> [<임상의2.xlsx>]` | 채점자 검증표(눈가림)와 사람–채점자 κ. 아직 실행 전 |
+| `make_judge_check.py` | `build --runs … --items … --out … --key …` / `score <key.json> <임상의1.xlsx> [<임상의2.xlsx>]` | 채점자 검증표(눈가림)와 사람–채점자 κ. 2026-11-29 생성: `output/채점자검증표_임상의_20261129.xlsx`(284행, 세 모델 × 기본 AI·에이전트의 A·A2형 답, 금기 제외), key `output/채점자검증_key_20261129.json`. 임상의 채점 전 |
 
 `make_judge_check.py`의 key 파일(채점자 판정)은 임상의에게 주지 않는다.
 

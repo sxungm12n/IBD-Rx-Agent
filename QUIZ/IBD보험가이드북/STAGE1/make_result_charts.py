@@ -5,11 +5,12 @@
 결과: output/결과그래프/*.png
   01_정확도_유형별.png       네 유형 × 세 모델, 기본 AI vs RAG 추가
   02_정확도_네유형평균.png   모델별 네 유형 평균 + 세 모델 평균
-  03_틀린이유.png            RAG 추가 후 틀린 문항(374 중): 페이지를 못 찾음 vs 페이지 있는데 틀림
+  03_틀린이유.png            RAG 추가 후 틀린 문항(374 중): 근거 쪽을 못 찾음 vs 쪽은 있는데 틀림
+  06_틀린이유_유형별.png     03을 유형별로 나눈 표 (03과 같은 색, 2026-11-29 다시 그림)
   04_안전오답.png            '높음 · 안전' 오답 문항 수(C·D), 기본 AI vs RAG 추가
   정확도_A·A2·C·D.jpg       유형마다 한 장씩 (세 모델, 기본 AI vs RAG 추가)
   정확도_네유형평균.jpg      02와 같은 그래프의 JPG
-색: 기본 AI #C9772B, RAG 추가 #1C64B8 / 페이지 못 찾음 #7B5EA7, 페이지 있는데 틀림 #14917F
+색: 기본 AI #C9772B, RAG 추가 #1C64B8 / 근거 쪽 못 찾음 #7B5EA7, 쪽은 있는데 틀림 #14917F
     (dataviz validate_palette.js 라이트 모드 통과)
 """
 import json
@@ -109,21 +110,25 @@ def main() -> int:
 
     # 03 틀린 이유 (오답원인_모델별.json: error_analysis_models.py 결과)
     E = json.loads((HERE / "eval_out" / "오답원인_모델별.json").read_text(encoding="utf-8"))
-    ret, other = [], []
+    ret, other, by_type = [], [], {}
     for m, _ in MODELS:
-        k = f"{SHORT[m]} 에이전트"; t_ = r_ = 0
+        k = f"{SHORT[m]} 에이전트"
+        cnt = {}
         for T in ("A", "A2"):
-            t_ += len(E[T][k]); r_ += sum(1 for x in E[T][k] if x["원인"].startswith("검색"))
-        t_ += len(E["C"][k]); r_ += sum(1 for x in E["C"][k] if x.get("핵심 쪽 검색") is False)
+            cnt[T] = (sum(1 for x in E[T][k] if x["원인"].startswith("검색")), len(E[T][k]))
+        cnt["C"] = (sum(1 for x in E["C"][k] if x.get("핵심 쪽 검색") is False), len(E["C"][k]))
+        d_ret = 0
         for x in E["D"][k]["문항"]:
-            t_ += 1
             ev = [e.split(":")[0] for e in x["사건"]]
-            r_ += bool(ev) and all("쪽 없음" in e for e in ev)
+            d_ret += bool(ev) and all("쪽 없음" in e for e in ev)
+        cnt["D"] = (d_ret, len(E["D"][k]["문항"]))
+        by_type[m] = cnt
+        r_ = sum(v[0] for v in cnt.values()); t_ = sum(v[1] for v in cnt.values())
         ret.append(r_); other.append(t_ - r_)
     fig, ax = plt.subplots(figsize=(11, 5.0))
     names = [n for _, n in MODELS][::-1]; ret_r, oth_r = ret[::-1], other[::-1]
-    ax.barh(names, ret_r, color=RET, height=0.55, label="페이지를 못 찾음 (검색)")
-    ax.barh(names, oth_r, left=ret_r, color=READ, height=0.55, label="페이지가 있는데 틀림 (읽기·답변)", edgecolor="white", linewidth=2)
+    ax.barh(names, ret_r, color=RET, height=0.55, label="근거 쪽을 못 찾음 (검색)")
+    ax.barh(names, oth_r, left=ret_r, color=READ, height=0.55, label="쪽은 있는데 틀림 (읽기·답변)", edgecolor="white", linewidth=2)
     for i, (a, o) in enumerate(zip(ret_r, oth_r)):
         ax.text(a / 2, i, str(a), ha="center", va="center", color="white", fontsize=12, fontweight="bold")
         if o >= 3:
@@ -134,9 +139,35 @@ def main() -> int:
     ax.xaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.set_xlim(0, max(r + o for r, o in zip(ret, other)) * 1.3)
     ax.set_xlabel("RAG 추가 후 틀린 문항 수 (네 유형 374문항, 부분 점수 포함)")
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, fontsize=11, ncol=2)
-    ax.set_title("틀린 이유: 페이지를 못 찾은 문항은 세 모델이 비슷하고, 차이는 읽기에서 났다", loc="left", fontsize=14, fontweight="bold", pad=34)
+    ax.set_title("틀린 이유: 근거 쪽을 못 찾은 문항은 세 모델이 비슷하고, 차이는 읽기에서 났다", loc="left", fontsize=14, fontweight="bold", pad=34)
     fig.text(0.01, 0.01, "코드 규칙 분류(error_analysis_models.py). Opus의 '읽기' 2문항은 정답 해석 문제(소아 평가 시점, 임상의 확인 필요).", fontsize=9, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(OUTD / "03_틀린이유.png", dpi=150); plt.close(fig)
+
+    # 06 틀린 이유를 유형별로 (03과 같은 분류·같은 색, 표 모양)
+    cols = [("A", "A형 (101)"), ("A2", "A2형 (38)"), ("C", "C형 (198)"), ("D", "D형 (37)")]
+    fig, ax = plt.subplots(figsize=(11, 3.4)); ax.set_axis_off()
+    xs = [0.0, 0.25, 0.39, 0.53, 0.67, 0.83]
+    ys = [0.86, 0.62, 0.42, 0.22]
+    for x, h in zip(xs, ["모델 (RAG 추가)"] + [c[1] for c in cols] + ["합계 (374)"]):
+        ax.text(x, ys[0], h, fontsize=12, color=MUTED, va="center", transform=ax.transAxes)
+    ax.plot([0, 1], [0.76, 0.76], color=INK, linewidth=1, transform=ax.transAxes)
+    for (m, name), y in zip(MODELS, ys[1:]):
+        ax.text(xs[0], y, name, fontsize=13, color=INK, va="center", transform=ax.transAxes)
+        tot_r = tot_o = 0
+        for (T, _), x in zip(cols, xs[1:5]):
+            rr, tt = by_type[m][T]; oo = tt - rr; tot_r += rr; tot_o += oo
+            ax.text(x, y, str(rr), fontsize=13, color=RET, fontweight="bold", va="center", transform=ax.transAxes)
+            ax.text(x + 0.045, y, str(oo), fontsize=13, color=READ, fontweight="bold", va="center", transform=ax.transAxes)
+        ax.text(xs[5], y, str(tot_r), fontsize=13, color=RET, fontweight="bold", va="center", transform=ax.transAxes)
+        ax.text(xs[5] + 0.05, y, str(tot_o), fontsize=13, color=READ, fontweight="bold", va="center", transform=ax.transAxes)
+        ax.text(xs[5] + 0.11, y, f"= {tot_r + tot_o}", fontsize=13, color=INK, va="center", transform=ax.transAxes)
+        ax.plot([0, 1], [y - 0.1, y - 0.1], color=GRID, linewidth=1, transform=ax.transAxes)
+    ax.text(0.0, 0.0, "■", color=RET, fontsize=13, va="center", transform=ax.transAxes)
+    ax.text(0.025, 0.0, "근거 쪽을 못 찾음 (검색)", fontsize=12, color=INK, va="center", transform=ax.transAxes)
+    ax.text(0.30, 0.0, "■", color=READ, fontsize=13, va="center", transform=ax.transAxes)
+    ax.text(0.325, 0.0, "쪽은 있는데 틀림 (읽기·답변)", fontsize=12, color=INK, va="center", transform=ax.transAxes)
+    fig.text(0.01, 0.02, "칸마다 왼쪽 = 검색, 오른쪽 = 읽기·답변. RAG 추가 후 틀린 문항(부분 점수 포함), 코드 규칙으로 분류.", fontsize=9, color=MUTED)
+    fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.savefig(OUTD / "06_틀린이유_유형별.png", dpi=150); plt.close(fig)
 
     # 04 안전 오답
     import numpy as np

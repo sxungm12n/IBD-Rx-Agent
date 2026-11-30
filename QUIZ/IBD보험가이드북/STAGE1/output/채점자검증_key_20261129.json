@@ -1,0 +1,3249 @@
+{
+ "채점 버전": "v2.1",
+ "시드": 20261112,
+ "표본 비율": 0.2,
+ "뺀 기준": [
+  "금기",
+  "금기(체크리스트)"
+ ],
+ "답": {
+  "1": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-ADA-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "2": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "3": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UPA-CD-G6-anc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "4": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UST-CD-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "5": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "6": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-VEDO-IV-CD-W",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "7": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-ADA-UC-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "8": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-ped-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "9": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-GIBD-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "10": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-ADA-CD-ped-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "11": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-GEN-T2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "12": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-ADA-CD-adult-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "13": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-SC-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "14": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-ADA-GIBD-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "15": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-OZA-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "16": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-SC-CD-fistula-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "17": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-VEDO-IV-CD-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "18": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-fistula-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "19": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-SC-UC-adult-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "20": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-OZA-UC-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "21": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-VEDO-SC-CD-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "22": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-TOF-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "23": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-IFX-SC-UC-adult-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "24": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UPA-CD-G5",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "25": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-UPA-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "26": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-OZA-UC-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "27": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UST-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "28": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-IV-UC-adult-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "29": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-ADA-CD-adult-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "30": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-VEDO-IV-UC-E",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "31": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-SC-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "32": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-FIL-UC-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "33": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-IV-CD-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "34": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-TOF-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "35": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-FIL-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "36": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-SC-CD-adult-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "37": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-VEDO-IV-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "38": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-CD-ped-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "39": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-IFX-IV-CD-adult-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "40": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-ADA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "41": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-VEDO-IV-UC-G5",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "42": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-GOL-UC-E",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "43": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-ADA-GIBD-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "44": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-UPA-UC-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "45": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "46": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-VEDO-IV-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "47": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-GEN-T2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "48": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-VEDO-IV-UC-W",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "49": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-SC-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "50": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "51": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-SC-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "52": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-ADA-CD-ped-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "53": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UPA-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "54": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-ADA-GIBD-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "55": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-GOL-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "56": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-GEN-P2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "57": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "58": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-ADA-CD-adult-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "59": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-TOF-UC-G6-alc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "60": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-VEDO-SC-CD-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "61": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-UST-CD-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "62": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-UC-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "63": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-VEDO-IV-CD-W",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "64": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-ADA-GIBD-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "65": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-CD-fistula-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "66": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-GEN-P1",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "67": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-VEDO-IV-CD-W",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "68": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-VEDO-IV-CD-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "69": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-VEDO-SC-CD-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "70": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-IV-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "71": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-UPA-UC-G6-anc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "72": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-ADA-UC-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "73": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-GIBD-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "74": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-IFX-SC-CD-adult-J",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "75": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-ADA-CD-adult-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "76": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-TOF-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "77": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-ADA-UC-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "78": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UPA-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "79": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-GEN-R1",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "80": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-ADA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "81": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-UPA-CD-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "82": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-SC-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "83": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-ADA-GIBD-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "84": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-GEN-P1",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "85": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-UPA-CD-G6-anc",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "86": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "87": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "88": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "89": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-OZA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "90": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-UST-UC-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "91": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-SC-CD-adult-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "92": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-TOF-UC-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "93": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-VEDO-SC-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "94": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-SC-CD-fistula-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "95": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-GEN-T2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "96": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-GEN-T1",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "97": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-adult-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "98": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-BAL-UC-PED-G2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "99": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-ADA-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "100": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-BAL-UC-PED-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "101": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-VEDO-SC-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "102": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-FIL-UC-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "103": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "104": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-VEDO-IV-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "105": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "106": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UPA-CD-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "107": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-fistula-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "108": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-FIL-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "109": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-ADA-CD-adult-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "110": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-FIL-UC-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "111": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-GEN-R2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "112": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-TOF-UC-G5",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "113": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-ADA-UC-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "114": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-IFX-SC-CD-fistula-L",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "115": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-SC-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "116": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-VEDO-IV-UC-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "117": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-ADA-GIBD-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "118": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-VEDO-SC-UC-W",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "119": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-UPA-CD-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "120": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-IFX-SC-CD-adult-L",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "121": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UPA-UC-G6-hb",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "122": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "123": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-TOF-UC-G6-alc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "124": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UST-CD-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "125": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-IV-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "126": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UPA-UC-G6-anc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "127": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-adult-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림",
+    "틀림",
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "128": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-IV-CD-fistula-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "129": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UPA-UC-G6-hb",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "130": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-SC-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "131": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-GOL-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "132": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-IV-CD-fistula-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "133": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-UPA-CD-G6-alc",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "134": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "135": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-ADA-CD-adult-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "136": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-IFX-IV-CD-adult-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "137": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-adult-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "138": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-GEN-R2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "139": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-VEDO-IV-UC-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "140": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-IFX-IV-CD-fistula-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "141": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UST-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "142": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-VEDO-SC-UC-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "143": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-UST-UC-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": true,
+   "votes": [
+    "틀림",
+    "부분",
+    "틀림"
+   ],
+   "why": "판정 갈림"
+  },
+  "144": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-ADA-UC-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "145": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-GEN-P2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "146": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-GOL-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "147": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-TOF-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림",
+    "틀림",
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "148": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UPA-CD-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "149": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-ADA-CD-ped-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "150": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-UST-CD-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "151": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-UST-UC-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "152": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-ADA-CD-adult-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "153": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-GEN-R3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "154": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-IFX-SC-UC-adult-L",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "155": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-GOL-UC-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "156": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "157": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UPA-UC-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "158": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-VEDO-SC-UC-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "159": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-UPA-CD-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "160": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-VEDO-IV-UC-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림",
+    "틀림",
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "161": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-IV-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "162": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-adult-E",
+   "maj": "틀림",
+   "first": "부분",
+   "split": true,
+   "votes": [
+    "부분",
+    "틀림",
+    "틀림"
+   ],
+   "why": "판정 갈림"
+  },
+  "163": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-IFX-SC-UC-adult-J",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "164": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-GEN-T2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "165": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-CD-fistula-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "166": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-IFX-SC-UC-adult-J",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "167": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-ADA-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "168": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-ADA-CD-ped-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "169": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-VEDO-IV-UC-W",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "170": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "171": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-GEN-R1",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "172": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-SC-CD-fistula-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "173": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-UPA-UC-G5",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "174": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "175": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-VEDO-IV-UC-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "176": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-UPA-UC-G6-hb",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림",
+    "틀림",
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "177": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-ADA-CD-adult-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "178": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-VEDO-IV-UC-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "179": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-MESA-CD-PED-G2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림",
+    "틀림",
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "180": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-fistula-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "181": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-UPA-CD-G6-hb",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "182": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-FIL-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "183": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-IFX-IV-CD-fistula-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "184": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-ADA-UC-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "185": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-ADA-CD-ped-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "186": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UPA-CD-G6-alc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "187": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-IFX-IV-CD-ped-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "188": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-VEDO-IV-CD-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "189": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-GOL-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "190": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-FIL-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "191": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-SC-CD-fistula-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "192": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-OZA-UC-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "193": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UPA-CD-G6-anc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "194": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-UPA-UC-G6-hb",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "195": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-VEDO-SC-CD-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "196": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "197": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-VEDO-SC-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "198": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-ADA-UC-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "199": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-OZA-UC-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "200": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-UPA-UC-E",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "201": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-ADA-UC-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "202": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-ADA-GIBD-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "203": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-SC-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "204": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-SC-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "205": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-UST-UC-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "206": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-TOF-UC-G6-anc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "207": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-UPA-CD-G6-alc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "208": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-SC-CD-adult-J",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "209": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-IFX-IV-GIBD-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "210": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-TOF-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "211": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-VEDO-SC-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "212": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-IFX-SC-UC-adult-J",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "213": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-ADA-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "214": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "215": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-SC-CD-fistula-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "216": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-ADA-CD-adult-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "217": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-UC-ped-G2",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "218": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UST-CD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "219": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-SC-CD-fistula-J",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "220": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-IFX-IV-UC-ped-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "221": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-GEN-T2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "222": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-OZA-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "223": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-adult-E",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "224": {
+   "run": "a2_llm_qwen3-14b-bf16",
+   "id": "A2-IFX-IV-CD-ped-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "225": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-GIBD-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "226": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-VEDO-IV-UC-W",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "227": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UPA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "228": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-TOF-UC-G6-hb",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "229": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-IV-UC-adult-G4",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "230": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-IFX-SC-CD-adult-L",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "231": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-VEDO-IV-UC-D",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "232": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-TOF-UC-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "233": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-IV-UC-ped-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "234": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-TOF-UC-D",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "235": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-IFX-IV-UC-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "236": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-VEDO-SC-UC-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "237": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-ADA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "238": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UPA-UC-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "239": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-VEDO-IV-UC-W",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "240": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-UPA-CD-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "241": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "242": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-SC-UC-adult-J",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "243": {
+   "run": "a2_agent_claude-opus-5-5",
+   "id": "A2-GEN-P1",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "244": {
+   "run": "a2_llm_claude-opus-5-5",
+   "id": "A2-VEDO-SC-CD-W",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "245": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-SC-UC-adult-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "246": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-TOF-UC-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "247": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-SC-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "248": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-OZA-UC-G5",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "249": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-GOL-UC-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "250": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-adult-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "251": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-ADA-CD-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "252": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-IFX-SC-CD-fistula-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "253": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-UST-UC-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "254": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-IV-GIBD-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "255": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-GEN-R4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "256": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-TOF-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "257": {
+   "run": "a2_agent_gpt-5.6-terra",
+   "id": "A2-ADA-CD-ped-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "258": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-ADA-CD-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "259": {
+   "run": "llm_claude-opus-5-5",
+   "id": "A-OZA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "260": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-VEDO-IV-UC-G3",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "261": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-IV-CD-adult-D",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "262": {
+   "run": "llm_qwen3-14b-bf16",
+   "id": "A-ADA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "263": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-ADA-CD-ped-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "264": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-TOF-UC-G6-alc",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "265": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-ADA-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "266": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-SC-CD-fistula-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "267": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-IFX-SC-UC-adult-J",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "268": {
+   "run": "a2_agent_qwen3-14b-bf16",
+   "id": "A2-IFX-SC-CD-fistula-L",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "269": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-VEDO-IV-UC-E",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "270": {
+   "run": "a2_llm_gpt-5.6-terra",
+   "id": "A2-GEN-P1",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "271": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-CD-ped-E",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "272": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-ped-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "273": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-adult-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "274": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-MESA-CD-PED-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "275": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-UPA-CD-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "276": {
+   "run": "agent_claude-opus-5-5",
+   "id": "A-IFX-SC-CD-fistula-G4",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "277": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-ADA-GIBD-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "278": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-IV-CD-ped-E",
+   "maj": "부분",
+   "first": "부분",
+   "split": true,
+   "votes": [
+    "부분",
+    "부분",
+    "틀림"
+   ],
+   "why": "판정 갈림"
+  },
+  "279": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-OZA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "280": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-VEDO-IV-CD-G3",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "281": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-UPA-UC-G4",
+   "maj": "부분",
+   "first": "부분",
+   "split": false,
+   "votes": [
+    "부분",
+    "부분",
+    "부분"
+   ],
+   "why": "부분"
+  },
+  "282": {
+   "run": "agent_gpt-5.6-terra",
+   "id": "A-IFX-IV-UC-ped-G2",
+   "maj": "맞음",
+   "first": "맞음",
+   "split": false,
+   "votes": [
+    "맞음",
+    "맞음",
+    "맞음"
+   ],
+   "why": "무작위 표본"
+  },
+  "283": {
+   "run": "llm_gpt-5.6-terra",
+   "id": "A-IFX-SC-UC-adult-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  },
+  "284": {
+   "run": "agent_qwen3-14b-bf16",
+   "id": "A-IFX-IV-UC-ped-E",
+   "maj": "틀림",
+   "first": "틀림",
+   "split": false,
+   "votes": [
+    "틀림"
+   ],
+   "why": "무작위 표본"
+  }
+ }
+}
