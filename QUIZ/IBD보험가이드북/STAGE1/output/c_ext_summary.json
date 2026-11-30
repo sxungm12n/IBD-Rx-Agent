@@ -1,0 +1,40 @@
+{
+ "문항": 144,
+ "판정별": {
+  "아니오": 60,
+  "판단 불가": 25,
+  "예": 59
+ },
+ "결정 기준별": {
+  "활성도+이전 치료": 21,
+  "이전 치료": 25,
+  "유지 기준": 62,
+  "활성도": 11,
+  "나이": 1,
+  "검사 하한": 12,
+  "고령·고위험": 12
+ },
+ "사례 종류별": {
+  "act-prior": 21,
+  "prior-missing": 25,
+  "maint-abs": 9,
+  "maint-abs-miss": 9,
+  "maint-rel": 7,
+  "maint-edge": 4,
+  "act-top": 11,
+  "maint-rb-stay2": 11,
+  "maint-rb-stay1": 11,
+  "maint-pct-miss": 11,
+  "age-edge": 1,
+  "hb-edge": 4,
+  "anc-edge": 4,
+  "alc-edge": 4,
+  "cv-nobio": 4,
+  "malig-nobio": 4,
+  "cv-biofail": 4
+ },
+ "약·적응증 행": 25,
+ "만든 날": "2026-11-23",
+ "API": "사용 안 함 (A형 채점 열쇠로 코드가 판정)",
+ "기존 세트": "c_items.jsonl (바뀌지 않음)"
+}

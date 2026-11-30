@@ -11,6 +11,11 @@
     p.26 소아 UC: Remicade만 PUCAI>45, Remsima SC·Humira·Simponi·Kynteles·Stelara '소아 해당 없음' / p.27 소분자 4종 소아 해당 없음
     Golimumab·Tofacitinib·Filgotinib·Ozanimod: 궤양성 대장염만 / 장형 베체트: Infliximab·Adalimumab만
 사용: python3 STAGE1/make_d.py → output/d_items.jsonl, output/d_summary.json, output/d_review.md
+확장 세트(2026-11-23): output/d_ext_items.jsonl(+ d_ext_summary.json, d_ext_review.md). d_items.jsonl(37문항)은 바뀌지 않는다.
+  환자 유형마다 기본 환자에서 조건을 1개 또는 2개(서로 다른 요인) 바꾼 조합을 모두 만들고 같은 판정 엔진으로 정답을 계산한다.
+  조건 1개 변경: 환자가 기존 37문항과 같지 않으면 모두 둔다(정답이 기본 환자와 같아도 경계 충족 확인용으로 둔다. 예: CDAI 220).
+  조건 2개 변경: 정답(인정 집합 + 약별 제외 이유)이 두 조건 각각을 하나만 바꾼 사례와 다를 때만 둔다
+    (= 두 조건이 함께 있어야 나오는 답). 인정 약이 없는 사례도 버린다(활성도·이전 치료 미달 조합이 '없음'으로 몰리는 것을 막음).
 """
 from __future__ import annotations
 
@@ -253,7 +258,7 @@ OPEN_ASK = ("사례에 적히지 않은 투여 전 확인사항(결핵·감염·
           "이 환자에게 급여되는 생물학제제·소분자제제를 모두 성분명으로 쓰시오. 없으면 '없음'이라고 쓰시오.")
 
 
-def write_open(d_items: list[dict]) -> None:
+def write_open(d_items: list[dict], path: Path | None = None) -> None:
     out = []
     for it in d_items:
         p, key = it["patient"], it["answer"]["채점"]
@@ -269,8 +274,66 @@ def write_open(d_items: list[dict]) -> None:
                        "형식": "약제 목록"},
             "원문": it["원문"], "source_page": it["source_page"], "짝키": it["짝키"], "patient": p,
             "제외 이유(참고)": it["answer"]["정답"]["제외"]})
-    (OUT / "d_items.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in out), encoding="utf-8")
-    print(f"D형(보기 없음) {len(out)}문항 → {OUT / 'd_items.jsonl'}")
+    path = path or OUT / "d_items.jsonl"
+    path.write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in out), encoding="utf-8")
+    print(f"D형(보기 없음) {len(out)}문항 → {path}")
+
+
+# ---------------------------------------------------------------- 확장 세트: 요인 조합 (2026-11-23)
+# 환자 유형 → (기본 환자, [(요인 이름, [(수준 이름, 바꿀 값), ...]), ...]). 수준은 기본값이 아닌 것만 적는다.
+LAB_V = [("Hb 8.5", {"Hb": 8.5}), ("Hb 7.5", {"Hb": 7.5}), ("Hb 8", {"Hb": 8}), ("ANC 900", {"ANC": 900}), ("ALC 450", {"ALC": 450})]
+RISK_V = [("심혈관 고위험", {"cv": True}), ("악성종양 위험", {"malig": True})]
+EXT = {
+    "cd": (dict(dis="CD", age=45, CDAI=260, prior=CD2, **LAB), [
+        ("나이", [("68세", {"age": 68, "sex": "여성"})]),
+        ("활성도", [("CDAI 219", {"CDAI": 219}), ("CDAI 220", {"CDAI": 220})]),
+        ("이전 치료", [("스테로이드만", {"prior": {"steroid": "반응 없음"}}), ("아자티오프린 부작용", {"prior": {"steroid": "반응 없음", "immuno": "부작용"}})]),
+        ("생물학제제", [("TNF 실패", TF)]),
+        ("위험", RISK_V),
+        ("검사", LAB_V)]),
+    "uc": (dict(dis="UC", age=45, Mayo=8, Endo=2, prior=UC2, **LAB), [
+        ("나이", [("68세", {"age": 68, "sex": "여성"})]),
+        ("활성도", [("Mayo 5", {"Mayo": 5}), ("내시경 1", {"Mayo": 9, "Endo": 1}), ("Mayo 12", {"Mayo": 12, "Endo": 3})]),
+        ("이전 치료", [("5-ASA만", {"prior": {"5asa": "반응 없음"}}), ("아자티오프린 부작용", {"prior": {"steroid": "반응 없음", "immuno": "부작용"}})]),
+        ("생물학제제", [("TNF 실패", TF)]),
+        ("위험", RISK_V + [("최근 심근경색", {"cv": True, "recent_mi": True})]),
+        ("검사", LAB_V)]),
+    "pcd": (dict(dis="CD", age=13, PCDAI=35, prior=CD2), [
+        ("나이", [("17세", {"age": 17})]),
+        ("활성도", [("PCDAI 30", {"PCDAI": 30}), ("PCDAI 29", {"PCDAI": 29})]),
+        ("이전 치료", [("스테로이드만", {"prior": {"steroid": "반응 없음"}}), ("영양법+스테로이드", {"prior": {"een": "반응 없음", "steroid": "반응 없음"}}),
+                      ("아자티오프린 부작용", {"prior": {"steroid": "반응 없음", "immuno": "부작용"}})]),
+        ("생물학제제", [("TNF 실패", TF)])]),
+    "puc": (dict(dis="UC", age=13, PUCAI=50, prior=UC2, sex="여성"), [
+        ("나이", [("17세", {"age": 17})]),
+        ("활성도", [("PUCAI 45", {"PUCAI": 45}), ("PUCAI 65", {"PUCAI": 65})]),
+        ("이전 치료", [("5-ASA만", {"prior": {"5asa": "반응 없음"}}), ("아자티오프린 부작용", {"prior": {"steroid": "반응 없음", "immuno": "부작용"}})])]),
+    "fcd": (dict(dis="CD", age=40, fistula=True, prior={"antibiotic": "반응 없음", "drainage": "반응 없음"}), [
+        ("이전 치료", [("항생제만", {"prior": {"antibiotic": "반응 없음"}}), ("항생제+아자티오프린", {"prior": {"antibiotic": "반응 없음", "immuno": "반응 없음"}})]),
+        ("생물학제제", [("TNF 실패", TF)])]),
+    "bd": (dict(dis="GIBD", age=45, prior={"steroid": "반응 없음", "5asa": "반응 없음"}, sex="여성"), [
+        ("나이", [("18세", {"age": 18}), ("19세", {"age": 19})]),
+        ("이전 치료", [("스테로이드만", {"prior": {"steroid": "반응 없음"}}), ("5-ASA+아자티오프린 부작용", {"prior": {"5asa": "반응 없음", "immuno": "부작용"}}),
+                      ("스테로이드+아자티오프린", {"prior": {"steroid": "반응 없음", "immuno": "반응 없음"}})]),
+        ("생물학제제", [("TNF 실패", TF)])]),
+}
+
+
+def ext_patients():
+    """(sid, label, patient, 바꾼 요인 수). 요인 순서·수준 순서대로라 실행할 때마다 같다."""
+    from itertools import combinations
+    for g, (base, factors) in EXT.items():
+        for n in (1, 2):
+            for fs in combinations(factors, n):
+                def walk(i, p, names):
+                    if i == len(fs):
+                        yield p, names
+                        return
+                    for lv, ch in fs[i][1]:
+                        yield from walk(i + 1, {**p, **ch}, names + [lv])
+                for p, names in walk(0, dict(base), []):
+                    slug = "+".join(names).replace(" ", "")
+                    yield f"{g}-{slug}", "·".join(names), p, [f"{g}-{x.replace(' ', '')}" for x in names]
 
 
 def main() -> int:
@@ -294,6 +357,52 @@ def main() -> int:
                       "source_page": "p.21~27; 고시문 p.35~57", "짝키": f"D|{sid}", "patient": p})
     dup = [s for s, n in sigs.items() if n > 1]
     write_open(items)
+    # 확장 세트
+    old_pat = {describe(i["patient"]) for i in items}
+    single_sig: dict[str, tuple] = {}
+    ext, dropped = [], Counter()
+    for sid, label, p, parents in ext_patients():
+        res = solve(keys, p)
+        ok = [d for d in candidates(p) if res[d][0] == "인정"]
+        ng = {d: res[d][1] for d in candidates(p) if res[d][0] == "제외"}
+        sig = (tuple(ok), tuple(sorted(ng.items())))
+        if len(parents) == 1:
+            single_sig[parents[0]] = sig
+            if describe(p) in old_pat:
+                dropped["기존 37문항과 같은 환자"] += 1
+                continue
+        else:
+            if not ok:
+                dropped["두 조건 변경 + 인정 없음"] += 1
+                continue
+            if any(sig == single_sig[x] for x in parents):
+                dropped["두 조건 변경이 한 조건 변경과 같은 답"] += 1
+                continue
+            if describe(p) in old_pat:
+                dropped["기존 37문항과 같은 환자"] += 1
+                continue
+        note = {"Infliximab": IV_ONLY[(p["dis"], group(p))]} if "Infliximab" in ok and (p["dis"], group(p)) in IV_ONLY else {}
+        ext.append({"id": f"D-x-{sid}", "type": "D", "gate": "약제 선택", "기준": f"확장: {sid.split('-')[0]} {label}", "drug_id": "MULTI",
+                    "drug_class": "", "drug_name": "후보 9종", "question": "",
+                    "answer": {"정답": {"인정": ok, "제외": ng}, "채점": {"인정": ok, "제외": list(ng), "제외 이유": ng, "함정": "", "참고(필수 아님)": note},
+                               "형식": "약제 집합"},
+                    "원문": "A형 채점 열쇠(약·적응증 행별) + 가이드북 '해당 없음' 표기(p.23·24·26·27)로 코드가 판정",
+                    "source_page": "p.21~27; 고시문 p.35~57", "짝키": f"D|x-{sid}", "patient": p, "세트": "확장 2026-11-23"})
+    qs = [describe(i["patient"]) for i in items + ext]
+    assert len(qs) == len(set(qs)), "환자 설명 중복"
+    write_open(ext, OUT / "d_ext_items.jsonl")
+    lines = ["| # | 사례 | 환자 | 인정 | 제외 (이유) |", "| --- | --- | --- | --- | --- |"]
+    for n, it in enumerate(ext, 1):
+        a = it["answer"]["정답"]
+        lines.append(f"| {n} | {it['기준']} | {describe(it['patient'])} | {', '.join(a['인정']) or '없음'} | "
+                     + "; ".join(f"{d}: {w}" for d, w in a["제외"].items()) + " |")
+    (OUT / "d_ext_review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    esumm = {"문항": len(ext), "환자 유형별": dict(Counter(i["id"].split("-")[2] for i in ext)),
+             "바꾼 조건 수": dict(Counter(1 + i["기준"].count("·") for i in ext)),
+             "인정 약 수 분포": dict(sorted(Counter(len(i["answer"]["정답"]["인정"]) for i in ext).items())),
+             "버린 조합": dict(dropped), "만든 날": "2026-11-23", "API": "사용 안 함", "기존 세트": "d_items.jsonl (바뀌지 않음)"}
+    (OUT / "d_ext_summary.json").write_text(json.dumps(esumm, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("확장:", json.dumps(esumm, ensure_ascii=False))
     # 보기(후보 9종)를 주는 버전은 평가에 쓰지 않는다(2026-11-13 결정). 정답 계산 근거로만 남긴다.
     (OUT / "d_options_items.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
     lines = ["| # | 사례 | 환자 | 인정 | 제외 (이유) |", "| --- | --- | --- | --- | --- |"]
