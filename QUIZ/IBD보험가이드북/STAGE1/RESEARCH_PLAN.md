@@ -51,14 +51,15 @@ revision은 받을 때의 Hugging Face 커밋으로 고정한다. 가중치는 `
 | 같은 계열 크기 비교 | `Qwen/Qwen3-32B` | `9216db57` | 32.8B | Apache-2.0 | 1장 |
 | 속도형 MoE | `Qwen/Qwen3-30B-A3B-Instruct-2507` | `0d7cf239` | 30.5B (활성 3.3B) | Apache-2.0 | 1장 |
 | 속도형 MoE | `openai/gpt-oss-20b` | `6cee5e81` | 20.9B (활성 약 3.6B) | Apache-2.0 | 1장 |
-| 다른 계열 | `google/gemma-3-27b-it` | 받는 중 | 27B | Gemma 약관 | 1장 |
-| 의료 특화 (Gemma-3와 짝) | `google/medgemma-27b-text-it` | 받는 중 | 27B | Health AI Developer Foundations 약관 | 1장 |
+| 다른 계열 | `google/gemma-3-27b-it` | `005ad340` | 27B | Gemma 약관 | 1장 |
+| 의료 특화 (Gemma-3와 짝) | `google/medgemma-27b-text-it` | `5b667cf2` | 27B | Health AI Developer Foundations 약관 | 1장 |
 | 작은 기준선 | `meta-llama/Llama-3.1-8B-Instruct` | `0e9e39f2` | 8B | Llama 3.1 라이선스 | 1장 |
-| 국내 모델 | `LGAI-EXAONE/EXAONE-4.0-32B` | 받는 중 | 32B | EXAONE 라이선스 (비상업) | 1장 |
+| 국내 모델 | `LGAI-EXAONE/EXAONE-4.0-32B` | `a1d54d1c` | 32B | EXAONE 라이선스 (비상업) | 1장 |
 
 전체 커밋: Qwen3-14B 40c069824f4251a91eefaf281ebe4c544efd3e18, Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137,
 Qwen3-30B-A3B-Instruct-2507 0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe, gpt-oss-20b 6cee5e81ee83917806bbde320786a8fb61efebee,
-Llama-3.1-8B-Instruct 0e9e39f249a16976918f6564b8830bc894c89659
+Llama-3.1-8B-Instruct 0e9e39f249a16976918f6564b8830bc894c89659, gemma-3-27b-it 005ad3404e59d6023443cb575daa05336842228a,
+medgemma-27b-text-it 5b667cf2ddcf064085bc90952edb35a0edbfb79c, EXAONE-4.0-32B a1d54d1c148c30881ed27e035b650da489b51b92
 
 - 12-01에 바꾼 이유: 11-30 목록은 최신판 위주(Qwen3.5, Qwen3.6, Gemma-4, EXAONE-4.5, kanana-2)라 논문 인용이 적었다.
   새 목록은 의료 LLM 논문에서 자주 쓰는 모델이고, 8개 모두 A100 1장에 들어간다 (GPU 1은 다른 사용자가 쓰는 중).
