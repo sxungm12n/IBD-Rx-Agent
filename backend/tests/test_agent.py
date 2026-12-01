@@ -58,6 +58,16 @@ def judge_raw(conditions, verdict=YES, answer="", pages=(), enough=True, need_mo
             "enough_evidence": enough, "need_more": list(need_more)}
 
 
+MAYO = "Mayo score 6 to 12 and Endoscopy subscore ≥ 2"
+UPA_ANC = "절대 중성구수(ANC) 1000 cells/mm^3 이상인 환자"  # p.52 린버크 체크리스트
+
+
+def evidence_of(*pages: int) -> Evidence:
+    ev = Evidence()
+    ev.add([d for d in GUIDE.docs if d.page in pages])
+    return ev
+
+
 def cond(text, group, page, quote="", pv=None, th=None, op="", status=OK) -> dict:
     return {"condition": text, "group": group, "page": page, "quote": quote, "patient_value": pv, "threshold": th, "op": op, "status": status}
 
@@ -133,6 +143,50 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(j.verdict, YES)
 
 
+class GroundTest(unittest.TestCase):
+    """2026-12-01 시험: 다른 약의 ANC 기준, 지어낸 조건으로 '불가'가 나왔다."""
+
+    def judged(self, conds, drug, *pages):
+        return build_judgment(judge_raw(conds), patient=True, evidence=evidence_of(*pages), drugs=[drug])
+
+    def test_own_checklist_number_counts(self):
+        j = self.judged([cond("ANC 1,000 이상", "검사-ANC", 52, quote=UPA_ANC, pv=900, th=1000, op=">=")], "Upadacitinib", 51, 52)
+        self.assertTrue(j.conditions[0].grounded)
+        self.assertEqual(j.verdict, DENY)
+
+    def test_other_drug_checklist_is_dropped(self):
+        # 린버크 체크리스트의 ANC 기준을 Infliximab에 붙인 경우
+        conds = [cond("Mayo 6 이상", "활성도", 36, quote=MAYO, pv=8, th=6, op=">="),
+                 cond("ANC 1,000 이상", "검사-ANC", 52, quote=UPA_ANC, pv=900, th=1000, op=">=")]
+        j = self.judged(conds, "Infliximab", 36, 52)
+        self.assertTrue(j.conditions[0].grounded)
+        self.assertFalse(j.conditions[1].grounded)
+        self.assertEqual(j.verdict, YES)
+        self.assertTrue(any("근거를 찾지 못한 조건 1개" in n for n in j.notes))
+
+    def test_invented_quote_is_dropped(self):
+        j = self.judged([cond("AUC 1,500 이상", "검사", 41, quote="AUC 1,500 이상", pv=1500, th=1500, op=">=", status=NO)], "Adalimumab", 41)
+        self.assertFalse(j.conditions[0].grounded)
+        self.assertEqual(j.verdict, UNDECIDED)
+
+    def test_threshold_missing_from_quote_is_dropped(self):
+        # 인용구는 쪽 제목인데 기준 숫자는 다른 데서 가져온 경우
+        j = self.judged([cond("ANC 1,000 이상", "검사-ANC", 41, quote="Adalimumab UC", pv=900, th=1000, op=">=")], "Adalimumab", 41)
+        self.assertFalse(j.conditions[0].grounded)
+
+    def test_si_unit_matches(self):
+        # 지셀레카 체크리스트는 'ANC 1x10^9 cells/L 미만'(= 1,000 cells/mm³)으로 적혀 있다
+        q = "절대 중성구수(ANC) 1x10^9 cells/L 미만"
+        j = self.judged([cond("ANC 1,000 cells/mm³ 이상", "검사-ANC", 49, quote=q, pv=900, th=1000, op=">=")], "Filgotinib", 48, 49)
+        self.assertTrue(j.conditions[0].grounded)
+        self.assertEqual(j.verdict, DENY)
+
+    def test_quote_with_ellipsis_and_numbering(self):
+        q = "1) 투여대상 Corticosteroid나 6-Mercaptopurine ... 중등도-중증의 궤양성 대장염 환자"
+        j = self.judged([cond("보편적 치료에 반응 없음", "이전 치료", 51, quote=q)], "Upadacitinib", 51)
+        self.assertTrue(j.conditions[0].grounded)
+
+
 class VerifyTest(unittest.TestCase):
     def test_safety_requires_checklist(self):
         ev = Evidence()
@@ -161,8 +215,9 @@ class PipelineTest(unittest.TestCase):
         frame = frame_raw(target_drugs=["린버크"], diseases=["UC"],
                           patient={"present": True, "age": 45, "facts": [{"name": "ANC", "value": 900, "unit": "cells/mm³", "text": "ANC 900"}], "history": []},
                           ask="이 환자에게 이 약이 급여되는가")
-        j = judge_raw([cond("Mayo 6 이상", "활성도", 51, status=OK),
-                       cond("ANC 1,000 이상", "검사-ANC", 52, pv=900, th=1000, op=">=", status=OK)], answer="급여된다", pages=[51, 52])
+        j = judge_raw([cond("Mayo 6 이상", "활성도", 51, quote=MAYO, status=OK),
+                       cond("ANC 1,000 이상", "검사-ANC", 52, quote=UPA_ANC, pv=900, th=1000, op=">=", status=OK)],
+                      answer="급여된다", pages=[51, 52])
         agent, llm = self.make(frame, [j])
         res = agent.run(q)
         r = res.results[0]

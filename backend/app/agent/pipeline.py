@@ -94,7 +94,7 @@ class Agent:
             evidence.add(self.retriever.search(Query(f"{prefix} {topic}".strip(), drugs, diseases, route=route, k=2)).docs)
         evidence.add(self.guide.related(evidence.docs, retreat=bool(RETREAT.search(question + " ".join(frame.topics)))))
 
-        j = judge(question, frame, sub.focus, evidence, self.llm)
+        j = judge(question, frame, sub.focus, evidence, self.llm, sub.drugs)
         issues = check(j, evidence, question, drugs=sub.drugs, diseases=frame.diseases, guide=self.guide)
         fixes = [i.fix for i in issues if i.fix is not None]
         retried = False
@@ -106,7 +106,7 @@ class Agent:
                 added += evidence.add(self.guide.related(found))
             if added:
                 retried = True
-                j = judge(question, frame, sub.focus, evidence, self.llm)
+                j = judge(question, frame, sub.focus, evidence, self.llm, sub.drugs)
                 issues = check(j, evidence, question, drugs=sub.drugs, diseases=frame.diseases, guide=self.guide)
         if any(i.kind == SAFETY for i in issues) and j.verdict == YES:
             j.verdict = UNDECIDED
@@ -123,10 +123,11 @@ def _pages(r: SubResult) -> list[int]:
 
 
 def _reason(j: Judgment) -> str:
-    for c in j.conditions:
+    used = [c for c in j.conditions if c.grounded]
+    for c in used:
         if c.status == NO:
             return c.condition
-    for c in j.conditions:
+    for c in used:
         if c.status == UNKNOWN:
             return f"{c.condition} (정보 없음)"
     return ""
@@ -158,6 +159,8 @@ def compose(frame: Frame, results: list[SubResult]) -> str:
             lines.append("기준:")
             for c in shown:
                 mark = f" → {c.status}" if frame.patient else ""
+                if not c.grounded:
+                    mark += " (근거 못 찾음, 판정에서 뺌)"
                 page = f" (p.{c.page})" if c.page is not None else ""
                 lines.append(f"- {c.condition}{mark}{page}")
         lines.append("근거: " + ", ".join(f"p.{p}" for p in _pages(r)))

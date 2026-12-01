@@ -2,6 +2,7 @@
 
 - 숫자 비교(환자 값 vs 기준 값)는 LLM이 아니라 코드가 다시 한다.
 - 환자 질문의 최종 판정도 조건에서 코드가 모은다: 같은 group 안은 '하나만 충족하면 됨', group끼리는 '모두 충족해야 함'.
+- 인용구를 발췌에서 찾지 못했거나, 다른 약의 고시/체크리스트 쪽에서 온 조건, 기준 숫자가 인용구에 없는 조건은 판정에서 뺀다.
 - 환자가 없는 질문(기준, 기간, 검사 등)은 LLM의 답을 그대로 쓰고, 점검 단계에서 숫자와 쪽을 확인한다.
 """
 
@@ -75,6 +76,7 @@ class Condition:
     op: str
     status: str
     recomputed: bool = False  # 코드가 숫자 비교로 status를 바꿨는지
+    grounded: bool = True  # 발췌(그 약의 쪽)에서 인용구와 기준 숫자를 찾았는지. False면 판정에서 뺀다
 
 
 @dataclass
@@ -90,13 +92,13 @@ class Judgment:
     notes: list[str] = field(default_factory=list)
 
 
-def judge(question: str, frame: Frame, focus: str, evidence: Evidence, llm: JsonLLM) -> Judgment:
+def judge(question: str, frame: Frame, focus: str, evidence: Evidence, llm: JsonLLM, drugs: list[str] | None = None) -> Judgment:
     user = f"질문:\n{question}\n\n정리한 질문 요소:\n{frame.summary()}\n"
     if focus:
         user += f"\n이번에 판단할 것: {focus}\n"
     user += f"\n가이드북 발췌:\n{evidence.text() or '(없음)'}"
     raw = llm.json(SYSTEM, user, SCHEMA, "judge")
-    return build_judgment(raw, patient=frame.patient)
+    return build_judgment(raw, patient=frame.patient, evidence=evidence, drugs=drugs or [])
 
 
 def compare(value: float, op: str, threshold: float) -> bool | None:
@@ -124,11 +126,63 @@ def _states(cond: Condition, threshold: float) -> bool:
     return float(threshold) in found
 
 
+_ENUM = re.compile(r"^\s*(?:\d+\)|[가-하]\)|[-•·※]+)\s*")
+_PUNCT = re.compile(r"[\s·•※\-–—:;,.()\[\]{}'\"“”‘’/]")
+
+
+def _norm(text: str) -> str:
+    return _PUNCT.sub("", text or "").lower()
+
+
+def _quote_pieces(quote: str) -> list[str]:
+    """인용구를 '...'에서 나누고 앞 번호('1)', '가)', '-')를 뗀다. 짧은 조각은 버린다."""
+    pieces = [_norm(_ENUM.sub("", x)) for x in re.split(r"\.{3,}|…", quote or "")]
+    return [x for x in pieces if len(x) >= 4]
+
+
+def _quote_numbers(quote: str) -> set[float]:
+    """인용구의 숫자. '1x10^9 cells/L'은 1,000 cells/mm³과 같으므로 1000도 넣는다."""
+    text = (quote or "").replace(",", "")
+    found = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text)}
+    for n in re.findall(r"(\d+(?:\.\d+)?)\s*[x×]\s*10\^?9", text):
+        found.add(round(float(n) * 1000, 6))
+    return found
+
+
+def ground(conditions: list[Condition], evidence: Evidence, drugs: list[str]) -> int:
+    """조건마다 발췌에 근거가 있는지 본다. 근거가 없으면 grounded=False. 뺀 조건 수를 돌려준다.
+
+    2026-12-01 시험: LLM이 JAK 억제제 체크리스트의 'ANC 1,000 이상'을 TNF 억제제에 붙이거나
+    'AUC 1,500 이상'처럼 없는 조건을 만들어 '불가'로 판정했다. 쪽 번호는 LLM이 자주 틀리므로
+    인용구로 조각을 찾는다.
+    - 인용구가 어느 발췌 조각에도 없으면 뺀다.
+    - 인용구가 다른 약의 고시/체크리스트 조각에만 있으면 뺀다(공통 쪽, 약 표시 없는 쪽은 괜찮다).
+    - 기준 숫자로 다시 계산하는 조건인데 그 숫자가 인용구에 없으면 뺀다.
+    """
+    texts = [(d, _norm(d.passage.text + " " + d.passage.title)) for d in evidence.docs]
+    want = set(drugs)
+    dropped = 0
+    for c in conditions:
+        pieces = _quote_pieces(c.quote)
+        hits = [d for d, t in texts if pieces and all(x in t for x in pieces)]
+        own = [
+            d for d in hits
+            if not want or not d.passage.drugs or want & set(d.passage.drugs) or d.kind not in ("고시", "체크리스트")
+        ]
+        ok = bool(own)
+        if ok and c.threshold is not None and c.op and _states(c, c.threshold):
+            ok = float(c.threshold) in _quote_numbers(c.quote)
+        if not ok:
+            c.grounded = False
+            dropped += 1
+    return dropped
+
+
 def aggregate(conditions: list[Condition]) -> str:
-    """group 안은 OR, group끼리는 AND. 해당 없음은 빼고 본다."""
+    """group 안은 OR, group끼리는 AND. 해당 없음과 근거 없는 조건은 빼고 본다."""
     groups: dict[str, list[str]] = {}
     for c in conditions:
-        if c.status == NA:
+        if c.status == NA or not c.grounded:
             continue
         groups.setdefault(c.group or c.condition, []).append(c.status)
     if not groups:
@@ -148,7 +202,7 @@ def aggregate(conditions: list[Condition]) -> str:
     return YES
 
 
-def build_judgment(raw: dict, *, patient: bool) -> Judgment:
+def build_judgment(raw: dict, *, patient: bool, evidence: Evidence | None = None, drugs: list[str] | None = None) -> Judgment:
     conditions: list[Condition] = []
     for c in raw.get("conditions") or []:
         cond = Condition(
@@ -168,6 +222,7 @@ def build_judgment(raw: dict, *, patient: bool) -> Judgment:
                 cond.recomputed = new != cond.status
                 cond.status = new
         conditions.append(cond)
+    dropped = ground(conditions, evidence, drugs or []) if evidence is not None else 0
     llm_verdict = str(raw.get("verdict") or UNDECIDED)
     verdict = aggregate(conditions) if patient else NOT_PATIENT
     j = Judgment(
@@ -180,6 +235,8 @@ def build_judgment(raw: dict, *, patient: bool) -> Judgment:
         enough_evidence=bool(raw.get("enough_evidence", True)),
         need_more=list(raw.get("need_more") or []),
     )
+    if dropped:
+        j.notes.append(f"발췌에서 근거를 찾지 못한 조건 {dropped}개를 판정에서 뺌")
     if patient and verdict != llm_verdict:
         j.notes.append(f"조건을 모아 다시 판정함: LLM '{llm_verdict}' → '{verdict}'")
     return j
