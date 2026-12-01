@@ -171,6 +171,16 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual([r.sub.drugs[0] for r in res.results], GUIDE.coverage_drugs("UC"))
         self.assertEqual(len(llm.seen), 1 + len(res.results))
 
+    def test_choose_all_without_patient_lists_each_drug(self):
+        q = "궤양성 대장염에 급여되는 약을 모두 알려줘"
+        frame = frame_raw(diseases=["UC"], choice=CHOICE_ALL, ask="급여되는 약")
+        agent, _ = self.make(frame, [judge_raw([], verdict="해당 없음", answer="급여 기준이 있다")])
+        res = agent.run(q)
+        drugs = GUIDE.coverage_drugs("UC")
+        self.assertIn(f"해당 없음 {len(drugs)}개", res.answer)
+        for drug in drugs:
+            self.assertIn(f"- 해당 없음: {drug} — 급여 기준이 있다", res.answer)
+
     def test_need_more_triggers_one_retry_only(self):
         q = "Adalimumab 처방 기간은?"
         frame = frame_raw(target_drugs=["Adalimumab"], ask="처방 기간", topics=["처방 기간"])

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from app.agent import lexicon as L
 from app.agent.docs import Guide
 from app.agent.frame import CHOICE_ALL, CHOICE_LISTED, CHOICE_NONE, Frame, understand
-from app.agent.judge import DENY, NO, UNDECIDED, UNKNOWN, YES, Judgment, judge
+from app.agent.judge import DENY, NO, NOT_PATIENT, UNDECIDED, UNKNOWN, YES, Judgment, judge
 from app.agent.llm import JsonLLM
 from app.agent.retrieve import Evidence, Query, Retriever
 from app.agent.verify import SAFETY, Issue, check
@@ -162,13 +162,14 @@ def compose(frame: Frame, results: list[SubResult]) -> str:
                 lines.append(f"- {c.condition}{mark}{page}")
         lines.append("근거: " + ", ".join(f"p.{p}" for p in _pages(r)))
     else:
-        groups = {YES: [], DENY: [], UNDECIDED: []}
+        groups = {YES: [], DENY: [], UNDECIDED: [], NOT_PATIENT: []}
         for r in results:
             groups.setdefault(r.judgment.verdict, []).append(r)
         lines.append("결론: " + " / ".join(f"{k} {len(v)}개" for k, v in groups.items() if v))
-        for k in (YES, DENY, UNDECIDED):
-            for r in groups.get(k, []):
-                reason = _reason(r.judgment) if k != YES else ""
+        for k, rs in groups.items():
+            for r in rs:
+                # 환자가 없는 질문은 판정 대신 약마다 LLM의 답을 보여 준다
+                reason = r.judgment.answer if k == NOT_PATIENT else _reason(r.judgment) if k != YES else ""
                 pages = ", ".join(f"p.{p}" for p in _pages(r))
                 lines.append(f"- {k}: {', '.join(r.sub.drugs)}" + (f" — {reason}" if reason else "") + f" ({pages})")
     checks = _checks(results)
