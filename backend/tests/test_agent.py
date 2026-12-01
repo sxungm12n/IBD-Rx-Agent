@@ -124,6 +124,14 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(j.verdict, DENY)
         self.assertEqual(j.llm_verdict, YES)
 
+    def test_no_recompute_without_stated_threshold(self):
+        # 숫자가 없는 조건에 LLM이 0 > 0을 채운 경우 (2026-12-01 시험에서 나옴): 그대로 둔다
+        text = "보편적인 치료 약제에 대해 적정한 반응을 나타내지 않거나 내약성이 없는 경우"
+        j = build_judgment(judge_raw([cond(text, "이전 치료", 26, quote=text, pv=0, th=0, op=">", status=OK)]), patient=True)
+        self.assertEqual(j.conditions[0].status, OK)
+        self.assertFalse(j.conditions[0].recomputed)
+        self.assertEqual(j.verdict, YES)
+
 
 class VerifyTest(unittest.TestCase):
     def test_safety_requires_checklist(self):

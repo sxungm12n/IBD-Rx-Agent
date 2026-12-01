@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from app.agent.frame import Frame
@@ -112,6 +113,17 @@ def compare(value: float, op: str, threshold: float) -> bool | None:
     return None
 
 
+def _states(cond: Condition, threshold: float) -> bool:
+    """기준 값이 조건 문장이나 인용구에 실제로 적혀 있는가.
+
+    숫자가 없는 조건('반응 없음' 등)에 LLM이 0 > 0 같은 값을 채우면 코드가 '충족'을 '미충족'으로
+    뒤집는다(2026-12-01 시험). 기준 숫자가 글에 있을 때만 다시 계산한다.
+    """
+    text = (cond.condition + " " + cond.quote).replace(",", "")
+    found = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text)}
+    return float(threshold) in found
+
+
 def aggregate(conditions: list[Condition]) -> str:
     """group 안은 OR, group끼리는 AND. 해당 없음은 빼고 본다."""
     groups: dict[str, list[str]] = {}
@@ -149,7 +161,7 @@ def build_judgment(raw: dict, *, patient: bool) -> Judgment:
             op=str(c.get("op") or ""),
             status=str(c.get("status") or UNKNOWN),
         )
-        if patient and cond.patient_value is not None and cond.threshold is not None and cond.op:
+        if patient and cond.patient_value is not None and cond.threshold is not None and cond.op and _states(cond, cond.threshold):
             result = compare(float(cond.patient_value), cond.op, float(cond.threshold))
             if result is not None:
                 new = OK if result else NO
