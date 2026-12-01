@@ -1,6 +1,6 @@
 """3단계: 판단. 근거 쪽에서 조건을 하나씩 뽑고, 조건마다 충족 / 미충족 / 정보 없음을 정한다.
 
-- 숫자 비교(환자 값 vs 기준 값)는 LLM이 아니라 코드가 다시 한다.
+- 숫자 비교(환자 값 vs 기준 값)는 코드가 다시 하되, '충족'을 '미충족'으로 바꾸는 방향으로만 쓴다.
 - 환자 질문의 최종 판정도 조건에서 코드가 모은다: 같은 group 안은 '하나만 충족하면 됨', group끼리는 '모두 충족해야 함'.
 - 인용구를 발췌에서 찾지 못했거나, 다른 약의 고시/체크리스트 쪽에서 온 조건, 기준 숫자가 인용구에 없는 조건은 판정에서 뺀다.
 - 환자가 없는 질문(기준, 기간, 검사 등)은 LLM의 답을 그대로 쓰고, 점검 단계에서 숫자와 쪽을 확인한다.
@@ -149,22 +149,43 @@ def _quote_numbers(quote: str) -> set[float]:
     return found
 
 
+_GRAM = 5
+_COVER = 0.8
+
+
+def _grams(text: str) -> set[str]:
+    return {text[i : i + _GRAM] for i in range(len(text) - _GRAM + 1)}
+
+
+def _found(piece: str, text: str, grams: set[str]) -> bool:
+    """인용 조각이 조각 원문에 있는가. LLM은 원문을 거의 그대로 옮기면서 몇 글자를 바꾸곤 해서
+    (예: '활성크론병(크론병 활성도(CDAI) 220이상' → '활성크론병(CDAI) 220이상'),
+    글자 5개 묶음의 80% 이상이 원문에 있으면 찾은 것으로 본다. 짧은 조각은 그대로 있어야 한다."""
+    if piece in text:
+        return True
+    g = _grams(piece)
+    return len(piece) >= 2 * _GRAM and len(g & grams) >= _COVER * len(g)
+
+
 def ground(conditions: list[Condition], evidence: Evidence, drugs: list[str]) -> int:
     """조건마다 발췌에 근거가 있는지 본다. 근거가 없으면 grounded=False. 뺀 조건 수를 돌려준다.
 
     2026-12-01 시험: LLM이 JAK 억제제 체크리스트의 'ANC 1,000 이상'을 TNF 억제제에 붙이거나
     'AUC 1,500 이상'처럼 없는 조건을 만들어 '불가'로 판정했다. 쪽 번호는 LLM이 자주 틀리므로
     인용구로 조각을 찾는다.
-    - 인용구가 어느 발췌 조각에도 없으면 뺀다.
+    - 인용구가 어느 발췌 조각에도 없으면 뺀다 (몇 글자 바꾼 것은 찾은 것으로 본다, _found).
     - 인용구가 다른 약의 고시/체크리스트 조각에만 있으면 뺀다(공통 쪽, 약 표시 없는 쪽은 괜찮다).
     - 기준 숫자로 다시 계산하는 조건인데 그 숫자가 인용구에 없으면 뺀다.
     """
-    texts = [(d, _norm(d.passage.text + " " + d.passage.title)) for d in evidence.docs]
+    texts = []
+    for d in evidence.docs:
+        t = _norm(d.passage.text + " " + d.passage.title)
+        texts.append((d, t, _grams(t)))
     want = set(drugs)
     dropped = 0
     for c in conditions:
         pieces = _quote_pieces(c.quote)
-        hits = [d for d, t in texts if pieces and all(x in t for x in pieces)]
+        hits = [d for d, t, g in texts if pieces and all(_found(x, t, g) for x in pieces)]
         own = [
             d for d in hits
             if not want or not d.passage.drugs or want & set(d.passage.drugs) or d.kind not in ("고시", "체크리스트")
@@ -216,11 +237,11 @@ def build_judgment(raw: dict, *, patient: bool, evidence: Evidence | None = None
             status=str(c.get("status") or UNKNOWN),
         )
         if patient and cond.patient_value is not None and cond.threshold is not None and cond.op and _states(cond, cond.threshold):
-            result = compare(float(cond.patient_value), cond.op, float(cond.threshold))
-            if result is not None:
-                new = OK if result else NO
-                cond.recomputed = new != cond.status
-                cond.status = new
+            # 코드는 '충족'을 '미충족'으로만 바꾼다 (더 엄격하게만). LLM이 부호를 실제 관계로 적는 일이
+            # 잦아서(예: Mayo 5인 환자에 '5 < 6'), 반대 방향으로 바꾸면 맞는 미충족이 충족이 된다 (2026-12-01 튜닝용 235문항).
+            if compare(float(cond.patient_value), cond.op, float(cond.threshold)) is False and cond.status == OK:
+                cond.status = NO
+                cond.recomputed = True
         conditions.append(cond)
     dropped = ground(conditions, evidence, drugs or []) if evidence is not None else 0
     llm_verdict = str(raw.get("verdict") or UNDECIDED)

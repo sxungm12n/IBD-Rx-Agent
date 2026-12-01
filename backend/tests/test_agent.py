@@ -134,6 +134,13 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(j.verdict, DENY)
         self.assertEqual(j.llm_verdict, YES)
 
+    def test_recompute_only_makes_stricter(self):
+        # LLM이 미충족이라 맞게 판단하고 부호를 실제 관계로 적은 경우 ('5 < 6'): 충족으로 바꾸지 않는다
+        j = build_judgment(judge_raw([cond("Mayo score 6 이상", "활성도", 51, pv=5, th=6, op="<", status=NO)], verdict=DENY), patient=True)
+        self.assertEqual(j.conditions[0].status, NO)
+        self.assertFalse(j.conditions[0].recomputed)
+        self.assertEqual(j.verdict, DENY)
+
     def test_no_recompute_without_stated_threshold(self):
         # 숫자가 없는 조건에 LLM이 0 > 0을 채운 경우 (2026-12-01 시험에서 나옴): 그대로 둔다
         text = "보편적인 치료 약제에 대해 적정한 반응을 나타내지 않거나 내약성이 없는 경우"
@@ -178,6 +185,13 @@ class GroundTest(unittest.TestCase):
         # 지셀레카 체크리스트는 'ANC 1x10^9 cells/L 미만'(= 1,000 cells/mm³)으로 적혀 있다
         q = "절대 중성구수(ANC) 1x10^9 cells/L 미만"
         j = self.judged([cond("ANC 1,000 cells/mm³ 이상", "검사-ANC", 49, quote=q, pv=900, th=1000, op=">=")], "Filgotinib", 48, 49)
+        self.assertTrue(j.conditions[0].grounded)
+        self.assertEqual(j.verdict, DENY)
+
+    def test_slightly_reworded_quote_counts(self):
+        # 2026-12-01 튜닝용 시험: 원문 '활성크론병(크론병 활성도(CDAI) 220이상'을 몇 글자 줄여 옮김
+        q = "가) 보편적인 치료(2가지 이상의 약제: 코르티코스테로이드제나 면역억제제 등)에 반응이 없거나 내약성이 없는 경우 또는 이러한 치료법이 금기인 중등도-중증의 활성크론병(CDAI) 220이상"
+        j = self.judged([cond("CDAI 220 이상", "활성도", 35, quote=q, pv=219, th=220, op=">=")], "Infliximab", 35)
         self.assertTrue(j.conditions[0].grounded)
         self.assertEqual(j.verdict, DENY)
 
