@@ -14,7 +14,7 @@ from app.agent.docs import Guide
 from app.agent.frame import CHOICE_ALL, CHOICE_LISTED, CHOICE_NONE, Frame, understand
 from app.agent.judge import DENY, NO, NOT_PATIENT, UNDECIDED, UNKNOWN, YES, Judgment, judge
 from app.agent.llm import JsonLLM
-from app.agent.retrieve import Evidence, Query, Retriever
+from app.agent.retrieve import FIRST_K, Evidence, Query, Retriever
 from app.agent.verify import SAFETY, Issue, check
 
 RETREAT = re.compile(r"재투여|다시 투여|재시작|중단\s*후")
@@ -49,7 +49,7 @@ class AgentResult:
 
 
 class Agent:
-    def __init__(self, guide: Guide, retriever: Retriever, llm: JsonLLM, *, k: int = 6, max_options: int = 12) -> None:
+    def __init__(self, guide: Guide, retriever: Retriever, llm: JsonLLM, *, k: int = FIRST_K, max_options: int = 12) -> None:
         self.guide, self.retriever, self.llm = guide, retriever, llm
         self.k, self.max_options = k, max_options
 
@@ -206,7 +206,7 @@ def to_dict(res: AgentResult) -> dict:
     }
 
 
-def build_agent(llm: JsonLLM | None = None, *, k: int = 6) -> Agent:
+def build_agent(llm: JsonLLM | None = None, *, k: int = FIRST_K) -> Agent:
     """실제 코퍼스, 로컬 재랭커, OpenAI 호환 LLM으로 에이전트를 만든다."""
     from app.agent.docs import load_passages
     from app.agent.llm import OpenAICompatLLM

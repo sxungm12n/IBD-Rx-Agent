@@ -13,6 +13,9 @@ from app.rag.bm25_index import Bm25Index
 from app.rag.types import Passage
 
 RERANK_POOL = 30
+# 첫 검색에서 받을 쪽 수. 필터(약 표시 없는 쪽 포함) → 재랭커 실험(2026-12-01, 380문항, API 없음)에서
+# 핵심 쪽이 모두 들어온 비율이 k=5 0.97, k=8 1.00 (D형 제외 343문항)이라 8로 정함.
+FIRST_K = 8
 
 
 class Scorer(Protocol):
@@ -28,7 +31,7 @@ class Query:
     diseases: tuple[str, ...] = ()
     kinds: tuple[str, ...] = ()
     route: str = ""
-    k: int = 6
+    k: int = FIRST_K
 
 
 @dataclass

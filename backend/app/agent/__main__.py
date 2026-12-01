@@ -18,14 +18,14 @@ def main() -> int:
     ap.add_argument("question", nargs="+")
     ap.add_argument("--json", action="store_true", help="판단 과정 전체를 JSON으로 출력")
     ap.add_argument("--thinking", choices=["on", "off"], help="Qwen3 생각 모드 (기본: 서버 설정)")
-    ap.add_argument("-k", type=int, default=6, help="첫 검색에서 받을 쪽 수")
+    ap.add_argument("-k", type=int, default=None, help="첫 검색에서 받을 쪽 수 (기본 8)")
     a = ap.parse_args()
     if a.thinking:
         os.environ["AGENT_THINKING"] = a.thinking
 
     from app.agent.pipeline import build_agent, to_dict
 
-    agent = build_agent(k=a.k)
+    agent = build_agent(k=a.k) if a.k else build_agent()
     res = agent.run(" ".join(a.question))
     if a.json:
         out = to_dict(res)
