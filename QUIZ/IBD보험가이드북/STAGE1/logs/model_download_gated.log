@@ -1,0 +1,11 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:01<00:11,  1.03s/it]Fetching 12 files:  17%|█▋        | 2/12 [00:01<00:06,  1.55it/s]Fetching 12 files:  42%|████▏     | 5/12 [00:02<00:03,  2.14it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:05<00:04,  1.17it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:34<00:29,  7.29s/it]Fetching 12 files:  75%|███████▌  | 9/12 [02:14<01:28, 29.62s/it]Fetching 12 files:  83%|████████▎ | 10/12 [03:28<01:22, 41.09s/it]Fetching 12 files:  92%|█████████▏| 11/12 [05:19<01:00, 60.07s/it]Fetching 12 files: 100%|██████████| 12/12 [05:54<00:00, 53.06s/it]Fetching 12 files: 100%|██████████| 12/12 [05:54<00:00, 29.57s/it]
+OK meta-llama/Llama-3.1-8B-Instruct 0e9e39f249a16976918f6564b8830bc894c89659 /data1/BMAI/seongmin/Llama-3.1-8B-Instruct
+Fetching 23 files:   0%|          | 0/23 [00:00<?, ?it/s]Fetching 23 files:   0%|          | 0/23 [00:01<?, ?it/s]
+FAIL google/gemma-3-27b-it GatedRepoError 403 Client Error. (Request ID: Root=1-6b0e67ed-04f150f733df009f7307e1ab;76be1bcc-d516-4592-bce9-563c3d882104)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-3-27b-it/resolve/005
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   0%|          | 0/21 [00:01<?, ?it/s]
+FAIL google/medgemma-27b-text-it GatedRepoError 403 Client Error. (Request ID: Root=1-6b0e67ef-2a5a242a510abadb7e2cb5be;d6a40a09-1ba9-4bbf-ba8b-7cda6001ae4e)
+
+Cannot access gated repo for url https://huggingface.co/google/medgemma-27b-text-it/resol
+DONE

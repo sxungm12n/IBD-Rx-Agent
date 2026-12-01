@@ -40,10 +40,35 @@ API 모델에 얼마나 가까운 정확도를 내는지, 그때 문항당 시�
 - **채점**: C·D형 코드 채점, A·A2형 gpt-6-sol v2.1(배치). 임상의 판정과의 일치도(κ)를 보고한다.
 - **API 모델**: 비교 기준으로만 쓴다. 모든 API 호출은 웹 검색 등 도구 없이 (기존 요청 13,690건 확인: 도구 사용 0).
 
-## 모델 목록 (2026-11-30 고정)
+## 모델 목록 (2026-12-01 다시 고정)
 
-선정 기준: 공개 가중치, A100 80GB 1~2장에서 bf16 실행, vLLM 0.33 지원, 크기·구조 다양성.
-이 날짜 이후 나온 모델은 넣지 않는다. revision은 Hugging Face 커밋으로 고정한다.
+선정 기준: 의료 LLM 논문에서 비교 대상으로 자주 쓰는 공개 가중치 모델, A100 80GB 1장에서 bf16 실행, vLLM 0.33 지원, 크기와 구조 다양성.
+revision은 받을 때의 Hugging Face 커밋으로 고정한다. 가중치는 `/data1/BMAI/seongmin/<모델 이름>`에 받는다.
+
+| 역할 | 모델 | revision | 크기 | 라이선스 | A100 |
+|---|---|---|---|---|---|
+| 기존 결과와 연결 | `Qwen/Qwen3-14B` | `40c06982` (지금까지 쓴 것과 같음) | 14.8B | Apache-2.0 | 1장 |
+| 같은 계열 크기 비교 | `Qwen/Qwen3-32B` | `9216db57` | 32.8B | Apache-2.0 | 1장 |
+| 속도형 MoE | `Qwen/Qwen3-30B-A3B-Instruct-2507` | `0d7cf239` | 30.5B (활성 3.3B) | Apache-2.0 | 1장 |
+| 속도형 MoE | `openai/gpt-oss-20b` | `6cee5e81` | 20.9B (활성 약 3.6B) | Apache-2.0 | 1장 |
+| 다른 계열 | `google/gemma-3-27b-it` | 받는 중 | 27B | Gemma 약관 | 1장 |
+| 의료 특화 (Gemma-3와 짝) | `google/medgemma-27b-text-it` | 받는 중 | 27B | Health AI Developer Foundations 약관 | 1장 |
+| 작은 기준선 | `meta-llama/Llama-3.1-8B-Instruct` | `0e9e39f2` | 8B | Llama 3.1 라이선스 | 1장 |
+| 국내 모델 | `LGAI-EXAONE/EXAONE-4.0-32B` | 받는 중 | 32B | EXAONE 라이선스 (비상업) | 1장 |
+
+전체 커밋: Qwen3-14B 40c069824f4251a91eefaf281ebe4c544efd3e18, Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137,
+Qwen3-30B-A3B-Instruct-2507 0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe, gpt-oss-20b 6cee5e81ee83917806bbde320786a8fb61efebee,
+Llama-3.1-8B-Instruct 0e9e39f249a16976918f6564b8830bc894c89659
+
+- 12-01에 바꾼 이유: 11-30 목록은 최신판 위주(Qwen3.5, Qwen3.6, Gemma-4, EXAONE-4.5, kanana-2)라 논문 인용이 적었다.
+  새 목록은 의료 LLM 논문에서 자주 쓰는 모델이고, 8개 모두 A100 1장에 들어간다 (GPU 1은 다른 사용자가 쓰는 중).
+- Gemma-3-27B와 MedGemma-27B는 같은 바탕 모델의 짝이라, 의료 학습이 급여 기준 질문에 도움이 되는지 본다.
+- Llama, Gemma, MedGemma는 Hugging Face 약관 동의가 필요한 모델이다 (12-01 동의, 계정 로그인 후 받음).
+- 국내 모델은 EXAONE 하나다. 대형 국내 모델(Solar Open 102B, A.X K1 519B, K-EXAONE 236B)은 A100 2장(bf16)을 넘어 뺐고,
+  HyperCLOVA X SEED 32B는 vLLM 0.33이 구조를 지원하지 않는다.
+- 생각 모드: 지원하는 모델은 켬/끔 두 가지로 잰다(Llama-3.1, Gemma-3, MedGemma, Qwen3-30B-A3B-Instruct-2507은 생각 모드가 없다). 샘플링은 각 모델 카드의 권장값을 따르고 계획서에 기록한다.
+
+### 이전 목록 (2026-11-30, 12-01에 바꿈)
 
 | 역할 | 모델 | revision | 크기 | 라이선스 | A100 |
 |---|---|---|---|---|---|
@@ -64,7 +89,6 @@ EXAONE-4.5-33B 570aa4b15a4f45ba1133072b45f50198f6e3b4fd · kanana-2-30b-a3b-inst
 - 국내 모델 두 개는 Apache가 아닌 자체 라이선스다. 연구 사용은 되더라도 병원 실사용 조건은 확인이 필요하고, 논문에 적는다.
 - 뺀 모델: HyperCLOVA X SEED 32B (vLLM 0.33이 구조 미지원), Qwen3.8-Flash-Next (180B, A100 2장에 안 들어감),
   Qwen3.8-27B (Qwen3.5-27B와 같은 구조, 계열 비교는 3.5로 통일).
-- 생각 모드: 지원하는 모델은 켬·끔 두 가지로 잰다. 샘플링은 각 모델 카드의 권장값을 따르고 계획서에 기록한다.
 
 ## 실험 단계
 
