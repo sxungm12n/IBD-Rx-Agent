@@ -53,6 +53,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from common import read_jsonl_by_id as load_jsonl  # noqa: E402  (다른 스크립트가 E.load_jsonl로 씀)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent  # IBD보험가이드북
@@ -358,17 +359,6 @@ def finalize(item: dict, record: dict) -> dict:
     return record
 
 
-def load_jsonl(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    out = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            row = json.loads(line)
-            out[row["id"]] = row
-    return out
-
-
 def append_jsonl(path: Path, row: dict, lock: threading.Lock) -> None:
     with lock:
         with path.open("a", encoding="utf-8") as handle:
@@ -481,7 +471,6 @@ def load_overrides(path: Path) -> dict:
 
 def apply_overrides(graded: dict, overrides: dict) -> dict:
     return {k: (dict(v, 최종=overrides[k]["사람 판정"].strip()) if k in overrides else v) for k, v in graded.items()}
-
 
 
 def write_results(path: Path, items: list[dict], graded: dict, answers: dict, overrides: dict | None = None) -> int:

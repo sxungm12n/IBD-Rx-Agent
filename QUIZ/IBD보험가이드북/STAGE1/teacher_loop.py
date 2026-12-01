@@ -46,6 +46,8 @@ sys.path.insert(0, str(HERE.parents[2] / "backend"))
 import eval_a as E  # noqa: E402
 from app.rag.generate import _ANSWER_ONLY, _ANSWER_STYLE, _context  # noqa: E402  (에이전트와 같은 지시문·발췌 형식)
 from app.rag.types import Passage  # noqa: E402
+import common as C  # noqa: E402
+from common import openai_output_text as output_text, read_jsonl  # noqa: E402
 
 OUT, EV = HERE / "output", HERE / "eval_out"
 ROOT = EV / "teacher_loop"
@@ -192,7 +194,7 @@ def prompt_hash() -> str:
 
 
 def jl(p: Path) -> list[dict]:
-    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
+    return read_jsonl(p, missing_ok=True)
 
 
 def write_jl(p: Path, rows) -> None:
@@ -660,19 +662,11 @@ def nxt(a) -> int:
 
 
 def openai_client():
-    from openai import OpenAI
-    key = E.load_env().get("OPENAI_API_KEY", "")
-    if not key:
-        sys.exit("OPENAI_API_KEY 없음")
-    return OpenAI(api_key=key, timeout=120, max_retries=3)
+    return C.openai_client(timeout=120, max_retries=3)
 
 
 def anthropic_client():
-    import anthropic
-    key = E.load_env().get("ANTHROPIC_API_KEY", "")
-    if not key:
-        sys.exit("ANTHROPIC_API_KEY 없음")
-    return anthropic.Anthropic(api_key=key, timeout=120, max_retries=3)
+    return C.anthropic_client(timeout=120, max_retries=3)
 
 
 def submit(a) -> int:
@@ -729,13 +723,6 @@ def status(a) -> int:
         b = anthropic_client().messages.batches.retrieve(p["batch_id"])
         print(f"{p['name']} {b.id} {b.processing_status} {b.request_counts}")
     return 0
-
-
-def output_text(body: dict) -> str:
-    if isinstance(body.get("output_text"), str):
-        return body["output_text"]
-    return "".join(part.get("text", "") for item in body.get("output", []) if item.get("type") == "message"
-                   for part in item.get("content", []) if part.get("type") in ("output_text", "text"))
 
 
 VERDICTS = ("통과", "다시 읽어", "더 찾아")

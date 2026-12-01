@@ -24,6 +24,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from common import read_jsonl as jl
 
 S1 = Path(__file__).resolve().parent
 OUT, EV = S1 / "output", S1 / "eval_out"
@@ -31,10 +32,6 @@ SIDES = {"기본 AI": "llm_gpt-5.6-terra", "에이전트": "agent_gpt-5.6-terra"
 LEVELS = ["높음 · 안전", "중간 · 삭감", "중간 · 지연", "낮음 · 보류"]
 SAFETY_GATES = {"검사 하한", "고령·고위험"}
 SAFETY_WORDS = re.compile(r"Hb|ANC|ALC|g/dL|×10|65세|심혈관|악성|심근경색|금기")
-
-
-def jl(p):
-    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 
 def as_list(v):

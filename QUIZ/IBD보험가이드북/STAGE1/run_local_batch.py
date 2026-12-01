@@ -23,6 +23,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from common import read_jsonl, strip_think
 
 HERE = Path(__file__).resolve().parent
 def roots() -> list[Path]:   # 실행 중에 새로 생기는 폴더(teacher_loop_<라벨>)도 찾도록 매번 계산. gpt 학생 + Qwen 선생은 teacher_loop/
@@ -30,14 +31,8 @@ def roots() -> list[Path]:   # 실행 중에 새로 생기는 폴더(teacher_loo
 MODELS = {"vllm": "Qwen/Qwen3-14B", "mlx": "mlx-community/Qwen3-14B-4bit"}
 
 
-def strip_think(text: str) -> str:
-    """eval_local_mlx.strip_think와 같음: 마지막 '</think>' 뒤만 답."""
-    import re
-    return (text.rsplit("</think>", 1)[-1] if "</think>" in text else re.sub(r"<think>.*?</think>", "", text, flags=re.S)).strip()
-
-
 def jl(p: Path) -> list[dict]:
-    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
+    return read_jsonl(p, missing_ok=True)
 
 
 def pending_dirs() -> list[Path]:

@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import eval_a as E  # noqa: E402
 import regrade_v2 as R  # noqa: E402
+from common import openai_client as client, openai_output_text as output_text  # noqa: E402
 
 EV = HERE / "eval_out"
 BATCH_ROOT = EV / "openai_batch"
@@ -100,14 +101,6 @@ def build(a) -> int:
     return 0
 
 
-def client():
-    from openai import OpenAI
-    key = E.load_env().get("OPENAI_API_KEY", "")
-    if not key:
-        sys.exit("OPENAI_API_KEY 없음")
-    return OpenAI(api_key=key)
-
-
 def submit(a) -> int:
     d = BATCH_ROOT / a.tag
     if (d / "batch.json").exists():
@@ -131,14 +124,6 @@ def status(a) -> int:
     b = client().batches.retrieve(bid)
     print(f"{bid}  {b.status}  {b.request_counts}")
     return 0
-
-
-def output_text(body: dict) -> str:
-    """eval_a.openai_text와 같은 규칙으로 응답 본문에서 글자를 꺼낸다."""
-    if isinstance(body.get("output_text"), str):
-        return body["output_text"]
-    return "".join(part.get("text", "") for item in body.get("output", []) if item.get("type") == "message"
-                   for part in item.get("content", []) if part.get("type") in ("output_text", "text"))
 
 
 def fetch(a) -> int:

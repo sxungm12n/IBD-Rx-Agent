@@ -12,13 +12,12 @@
 """
 import json, re, collections
 from pathlib import Path
+from common import read_jsonl as jl
 
 S1 = Path(__file__).resolve().parent
 CORPUS = S1.parents[2] / "data/RAG/IBD_insurance_guide_2024.jsonl"
 OUT, EV = S1 / "output", S1 / "eval_out"
 
-def jl(p):
-    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 # ---- 쪽 메타데이터 (쪽 단위로 합침) ----
 PG = {}

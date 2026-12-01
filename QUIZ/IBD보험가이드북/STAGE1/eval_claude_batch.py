@@ -42,6 +42,7 @@ sys.path.insert(0, str(HERE.parents[2] / "backend"))
 import eval_a as E  # noqa: E402  (기본 AI 지시문·문제 문장, .env 읽기)
 from app.rag.generate import _ANSWER_ONLY, _ANSWER_STYLE, _context  # noqa: E402  (에이전트 지시문·발췌 형식)
 from app.rag.types import Passage  # noqa: E402
+from common import anthropic_client as client, read_jsonl as jl  # noqa: E402
 
 OUT, EV = HERE / "output", HERE / "eval_out"
 BATCH_ROOT = EV / "claude_batch"
@@ -53,10 +54,6 @@ EFFORT, MAX_TOKENS = "medium", 16000
 # 100만 토큰당 달러 (Anthropic 공식 정가, 2026-11 기준). 배치는 절반.
 PRICE = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0)}
 BATCH_DISCOUNT = 0.5
-
-
-def jl(p: Path) -> list[dict]:
-    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
 def run_name(typ: str, arm: str, model: str) -> str:
@@ -188,15 +185,6 @@ def build(a) -> int:
 
 
 # ---------------------------------------------------------------- submit / status / fetch (API)
-
-
-def client():
-    import anthropic
-    key = E.load_env().get("ANTHROPIC_API_KEY", "")
-    if not key:
-        print("ANTHROPIC_API_KEY가 없습니다. STAGE1/.env 또는 IBD보험가이드북/.env에 넣어 주세요.", file=sys.stderr)
-        sys.exit(1)
-    return anthropic.Anthropic(api_key=key)
 
 
 def submit(a) -> int:

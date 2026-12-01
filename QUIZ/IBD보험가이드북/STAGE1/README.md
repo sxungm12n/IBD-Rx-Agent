@@ -202,10 +202,12 @@ python3 STAGE1/make_a.py
 | `eval_local_cuda.py` (+ `run_qwen_cuda.sh`) | NVIDIA GPU에서 원본 `Qwen/Qwen3-14B`(bf16)로 답 받기. `eval_local_mlx.py`와 같은 문항·지시문·샘플링, 엔진만 vLLM. `run_qwen_cuda.sh`는 모델 다운로드→실행을 하고 진행을 `logs/`(STATUS.txt·qwen_cuda.log·eval.log)에 남김. 기본 GPU 1번(`GPU=0 ./run_qwen_cuda.sh`로 변경). 이 서버는 nvcc·ninja가 없어 `VLLM_USE_FLASHINFER_SAMPLER=0` 필요 | 요금 없음 · `.venv_cuda`(Python 3.12, vllm) | `eval_out/<유형>_<대상>_qwen3-14b-bf16/`, 실행 기록 `eval_out/local_cuda/` |
 | `csv_rag_retrieve.py` · `eval_csvrag_batch.py` | CSV-RAG: CSV 44행을 청크로 같은 BM25·임베딩·리랭커 검색(`.venv_rag`, Mac MPS) → gpt-5.6-terra 배치로 답. `--arm llm-same`은 발췌 없는 기본 AI를 RAG와 같은 지시문 틀로(`eval_claude_batch.no_rag_prompt`) | 배치 과금 | `eval_out/csv_rag/`, `eval_out/<유형>_{csvrag,llm-same}_gpt-5.6-terra/` |
 | `teacher_loop.py` | 선생–학생 검토·재검색 루프(설계 `TEACHER_LOOP_PLAN.md`, 지시문 점검 `PROMPT_REVIEW.md`). 조건 `--arm self·opus·route·reask`, `--source pdf·csv`, `--student gpt·qwen`. 일반 선생 지시문(해시 60e30c0dc140), 맞춤 지시문은 `_archive/`에 보관 | 배치 과금(gpt·Opus), qwen은 로컬 | `eval_out/teacher_loop[_qwen3-14b-bf16]/<조건>/`, `eval_out/<유형>_loop-<조건>_<학생>/` |
-| `run_local_batch.py` (+ `run_qwen_loop.sh`) | `--student qwen` 루프의 로컬 배치를 Qwen3-14B로 채움(vLLM bf16, Mac은 `--engine mlx`). `run_qwen_loop.sh`는 GPU 서버에서 네 조건을 끝까지 돌림 | 요금 없음(opus 선생만 과금) | `batches/<이름>/results_local.jsonl` |
+| `run_local_batch.py` (+ `run_loops.bash`) | `--student qwen` 루프의 로컬 배치를 Qwen3-14B로 채움(vLLM bf16, Mac은 `--engine mlx`). `run_loops.bash`는 answerer·reviewer·발췌 출처를 골라 init→next→submit→fetch→finalize를 끝까지 돌리고, Qwen이 필요하면 vLLM 러너를 띄웠다 끔 | 요금 없음(opus 선생만 과금) | `batches/<이름>/results_local.jsonl` |
 | `compare_models.py` | 모델별 정확도·짝 비교·안전 오답 표 (gpt-5.6-terra · claude-opus-5-5 · qwen3-14b-bf16) | 없음 | `eval_out/모델비교.md` |
 | `findings_by_model.py` | gpt로 정리한 발견(기준 혼동·축약·빠뜨린 약·안전 오답)을 같은 규칙으로 모델마다 계산. gpt 값이 기존 보고서와 같게 나와야 한다 | 없음 | `eval_out/모델별발견.json`·`.md` |
 | `error_analysis_models.py` | 세 모델 × 두 대상 오답 원인을 코드 규칙으로 분류(검색/읽기/답변, C형 방향, D형 사건). gpt 에이전트 손 분류와 28건 중 27건 일치. Qwen 약 이름 표기 대응표 `NAME_VARIANTS`(Claude 판단, 사람 검수 전)와 표기 변형 인정 시 참고값 | 없음 | `eval_out/오답원인_모델별.json`·`.md`, 해석 `eval_out/오류분석_세모델_정리.md` |
+| `common.py` | 여러 스크립트가 같이 쓰는 작은 도구: jsonl 읽기, Qwen 생각 부분 떼기, OpenAI 응답 글자 꺼내기, API 클라이언트(키는 `.env`). 표준 라이브러리만 씀 (2026-11-30 중복 정리) | 없음 | – |
+| `speed_bench.py` (`SPEED_PLAN.md`) | 정확도 실험과 같은 요청을 실시간 스트리밍으로 다시 보내 문항당 시간·첫 토큰 시간·처리량·비용을 잰다. 로컬(vLLM 서버)·Anthropic·OpenAI | 로컬 무료, API 실시간 과금(승인 후) | `eval_out/speed/<실행 이름>/` |
 
 ```bash
 cd STAGE1
