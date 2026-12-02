@@ -44,7 +44,8 @@ class OpenAICompatLLM:
     thinking: bool | None = field(default_factory=lambda: {"on": True, "off": False}.get(os.environ.get("AGENT_THINKING", "").strip().lower()))
     timeout: float = field(default_factory=lambda: float(os.environ.get("AGENT_LLM_TIMEOUT", "120")))
     # 출력 상한: 스키마 안에서 같은 항목을 끝없이 반복하는 모델(Gemma-3, EXAONE-4.0 스모크에서 확인)이 멈추도록 한다.
-    max_tokens: int = field(default_factory=lambda: int(os.environ.get("AGENT_LLM_MAX_TOKENS", "4096")))
+    # 생각(추론) 모드를 모델 기본값으로 두면 생각 글만 수천 토큰이 될 수 있어 16384로 둔다 (2026-12-02)
+    max_tokens: int = field(default_factory=lambda: int(os.environ.get("AGENT_LLM_MAX_TOKENS", "16384")))
     calls: list[CallLog] = field(default_factory=list)
 
     def __post_init__(self) -> None:

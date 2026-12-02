@@ -5,7 +5,8 @@
   - agent    : 단순 RAG. gpt-5.6-terra 에이전트가 찾은 PDF 발췌 5개 재사용 (eval_claude_batch.agent_prompt)
   - csvrag   : CSV RAG. eval_out/csv_rag/retrieved_<유형>.jsonl의 CSV 행 상위 5 재사용 (agent_prompt)
 지시문·발췌 형식은 이전 실험과 글자까지 같고, 설정만 에이전트(run_agent_tune.py)와 맞춘다:
-temperature 0, 생각 끔(chat_template_kwargs.enable_thinking=false), 출력 상한 4096, 동시 요청 --workers.
+temperature 0, 생각(추론)은 모델 기본값(--think default, 2026-12-02 결정), 출력 상한 16384, 동시 요청 --workers.
+생각하는 모델은 서버에 추론 파서가 있어야 한다 (speed_bench.py serve --reasoning-parser).
 
   AGENT_LLM_MODEL=/data1/BMAI/seongmin/Qwen3-14B .venv_rag/bin/python eval_baselines.py --label scr_Qwen3-14B
 결과: eval_out/{,a2_,c_,d_}<arm>_<label>/answers.jsonl (기존 답과 같은 모양). 이미 받은 답은 건너뛴다.
@@ -71,7 +72,8 @@ def main() -> int:
     ap.add_argument("--arms", nargs="+", default=["llm-same", "agent", "csvrag"], choices=["llm-same", "agent", "csvrag"])
     ap.add_argument("--types", nargs="+", default=["A", "A2", "C", "D"], choices=list(B.TYPES))
     ap.add_argument("--workers", type=int, default=16)
-    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--max-tokens", type=int, default=16384)
+    ap.add_argument("--think", choices=["default", "on", "off"], default="default", help="default = 아무것도 보내지 않음 (모델 기본값)")
     a = ap.parse_args()
 
     from openai import OpenAI
@@ -85,21 +87,25 @@ def main() -> int:
     def run(t: dict) -> dict:
         started = datetime.now().isoformat(timespec="seconds")
         t0 = time.perf_counter()
-        text, n_in, n_out, finished, err = "", None, None, False, None
+        text, reasoning, n_in, n_out, finished, err = "", None, None, None, False, None
         try:
             r = client.chat.completions.create(
                 model=model, messages=[{"role": "system", "content": t["system"]}, {"role": "user", "content": t["user"]}],
-                temperature=0, max_tokens=a.max_tokens, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
-            text = r.choices[0].message.content or ""
+                temperature=0, max_tokens=a.max_tokens,
+                extra_body={"chat_template_kwargs": {"enable_thinking": a.think == "on"}} if a.think != "default" else None)
+            msg = r.choices[0].message
+            text = msg.content or ""
+            # 추론 파서가 있으면 생각 글은 content가 아니라 따로 온다
+            reasoning = getattr(msg, "reasoning_content", None) or getattr(msg, "reasoning", None)
             n_in, n_out = r.usage.prompt_tokens, r.usage.completion_tokens
             finished = r.choices[0].finish_reason == "stop"
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {e}"
         sec = round(time.perf_counter() - t0, 2)
         it = t["item"]
-        row = {"id": it["id"], "질문": it["question"], "reply": strip_think(text) or "(답 없음: 오류)", "생각 포함 원문": text,
+        row = {"id": it["id"], "질문": it["question"], "reply": strip_think(text) or "(답 없음: 오류)", "생각 포함 원문": text, "생각": reasoning,
                "대상": model, "시각": started, "끝난 시각": datetime.now().isoformat(timespec="seconds"), "초": sec,
-               "생각 모드": "off", "temperature": 0, "끝남": finished, "오류": err, "동시 요청": a.workers,
+               "생각 모드": a.think, "temperature": 0, "끝남": finished, "오류": err, "동시 요청": a.workers,
                "usage": {"input_tokens": n_in, "output_tokens": n_out}}
         if t["sources"] is not None:
             row["응답"] = {"answer": row["reply"], "sources": t["sources"],

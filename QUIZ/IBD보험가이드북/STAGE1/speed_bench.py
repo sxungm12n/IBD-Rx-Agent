@@ -437,6 +437,8 @@ def serve(a) -> int:
            "--port", str(a.port), "--dtype", "bfloat16", "--max-model-len", str(a.max_model_len),
            "--gpu-memory-utilization", str(a.gpu_util), "--seed", str(a.seed)]
     cmd += ["--enable-prefix-caching"] if a.prefix_cache else ["--no-enable-prefix-caching"]
+    # 생각(추론)하는 모델은 파서가 있어야 생각을 마친 뒤 JSON 스키마가 적용된다 (없으면 첫 토큰부터 JSON이라 생각을 못 함)
+    cmd += ["--reasoning-parser", a.reasoning_parser] if a.reasoning_parser else []
     print(f"GPU {gpu}: {' '.join(cmd)}", flush=True)
     os.execve(cmd[0], cmd, env)   # 이 프로세스가 곧 서버 (끄면 그대로 끝남)
 
@@ -469,6 +471,7 @@ def main() -> int:
             x.add_argument("--yes", action="store_true", help="API 호출 보내기 (과금)")
         else:
             x.add_argument("--max-model-len", type=int, default=24576)
+            x.add_argument("--reasoning-parser", help="vLLM 추론 파서 (Qwen3: qwen3, gpt-oss: openai_gptoss). 생각 모드가 없거나 기본이 끔이면 비움")
             x.add_argument("--gpu-util", type=float, default=0.6)
             x.add_argument("--prefix-cache", action="store_true", help="접두사 캐시 켜기 (기본 끔)")
             x.add_argument("--any-gpu", action="store_true", help="A100이 아닌 GPU도 허용 (기본: A100만)")

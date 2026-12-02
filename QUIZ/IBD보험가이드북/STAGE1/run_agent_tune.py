@@ -125,7 +125,8 @@ def main() -> int:
     ap.add_argument("--rescore", metavar="NAME")
     ap.add_argument("--types", nargs="+", default=["C", "D"], choices=list(FILES))
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--think", choices=["on", "off"], default="off")
+    # default = 아무것도 보내지 않고 모델 기본값을 따른다 (2026-12-02 결정: 추론은 모두 모델 기본값)
+    ap.add_argument("--think", choices=["default", "on", "off"], default="default")
     ap.add_argument("--ids", nargs="*", help="이 문항만")
     a = ap.parse_args()
     if a.rescore:
@@ -151,7 +152,7 @@ def main() -> int:
     write = threading.Lock()
 
     def run(item: dict) -> dict:
-        llm = Recording(OpenAICompatLLM(thinking=a.think == "on", timeout=900))
+        llm = Recording(OpenAICompatLLM(thinking={"on": True, "off": False}.get(a.think), timeout=900))
         agent = Agent(guide, Retriever(guide, scorer), llm)
         scorer.reset()
         started = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -165,7 +166,7 @@ def main() -> int:
                "seconds": round(time.perf_counter() - t0, 2), "error": err, "raw": llm.raw,
                "out_tokens": [c.out_tokens for c in llm.llm.calls], "result": res,
                # 시간 기록: 문항 시작/끝 시각, LLM 호출마다(단계, 초, 입력·출력 토큰), 재랭커 호출마다(기다림, 계산)
-               "started": started, "ended": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "think": a.think, "started": started, "ended": time.strftime("%Y-%m-%dT%H:%M:%S"),
                "calls": [vars(c) for c in llm.llm.calls], "llm_seconds": round(sum(c.seconds for c in llm.llm.calls), 2),
                "rerank": scorer.times(), "rerank_seconds": round(sum(x["compute"] for x in scorer.times()), 2),
                "rerank_wait": round(sum(x["wait"] for x in scorer.times()), 2)}
