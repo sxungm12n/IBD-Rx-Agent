@@ -43,6 +43,8 @@ class OpenAICompatLLM:
     api_key: str = field(default_factory=lambda: os.environ.get("AGENT_LLM_API_KEY", "local"))
     thinking: bool | None = field(default_factory=lambda: {"on": True, "off": False}.get(os.environ.get("AGENT_THINKING", "").strip().lower()))
     timeout: float = field(default_factory=lambda: float(os.environ.get("AGENT_LLM_TIMEOUT", "120")))
+    # 출력 상한: 스키마 안에서 같은 항목을 끝없이 반복하는 모델(Gemma-3, EXAONE-4.0 스모크에서 확인)이 멈추도록 한다.
+    max_tokens: int = field(default_factory=lambda: int(os.environ.get("AGENT_LLM_MAX_TOKENS", "4096")))
     calls: list[CallLog] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -61,6 +63,7 @@ class OpenAICompatLLM:
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 response_format={"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": True}},
                 temperature=0,
+                max_tokens=self.max_tokens,
                 extra_body=extra or None,
             )
         except Exception as exc:  # 서버·네트워크 오류는 한 종류로 올린다

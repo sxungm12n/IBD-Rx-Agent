@@ -147,7 +147,7 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             res, err = None, f"{type(e).__name__}: {e}"
         pred, ok = grade(item, res) if res else (None, False)
-        row = {"id": item["id"], "type": item["type"], "gold": item["answer"], "pred": pred, "correct": ok,
+        row = {"id": item["id"], "type": item["type"], "question": item["question"], "gold": item["answer"], "pred": pred, "correct": ok,
                "seconds": round(time.perf_counter() - t0, 2), "error": err, "raw": llm.raw,
                "out_tokens": [c.out_tokens for c in llm.llm.calls], "result": res}
         with write, open(out_path, "a", encoding="utf-8") as f:
@@ -164,7 +164,9 @@ def main() -> int:
     rows = [json.loads(l) for l in open(out_path, encoding="utf-8")]
     for t in a.types:
         rs = [r for r in rows if r["type"] == t]
-        if rs:
+        if t in ("A", "A2"):  # 서술형은 여기서 채점하지 않는다 (agent_to_answers.py → regrade_v2_batch.py)
+            print(f"{t}: 답 {sum(r['result'] is not None for r in rs)}/{len(rs)}, 오류 {sum(r['error'] is not None for r in rs)}")
+        elif rs:
             print(f"{t}: {sum(r['correct'] for r in rs)}/{len(rs)} = {sum(r['correct'] for r in rs) / len(rs):.3f}")
     return 0
 
