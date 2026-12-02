@@ -21,6 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from common import read_jsonl_by_id as load_jsonl
 
 HERE = Path(__file__).resolve().parent
 OUT_ROOT = HERE / "eval_out"
@@ -58,13 +59,6 @@ CONVENTIONAL_ALIASES = {
     "Tacrolimus": ["tacrolimus", "타크롤리무스"], "5-ASA": ["mesalamine", "mesalazine", "메살라진", "5-asa", "sulfasalazine", "설파살라진"],
     "Corticosteroid": ["steroid", "스테로이드", "prednisolone", "프레드니솔론", "budesonide", "부데소니드"],
 }
-
-
-def load_jsonl(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    return {r["id"]: r for r in rows}
 
 
 def drugs_in(text: str) -> list[str]:

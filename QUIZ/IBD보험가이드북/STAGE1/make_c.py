@@ -9,6 +9,10 @@
        같은 Hb 8.5에서 Tofacitinib(하한 9)은 불인정, Filgotinib·Upadacitinib(하한 8)은 인정.
        고령 조항이 없는 약(대조)은 68세여도 인정.
 사용: python3 STAGE1/make_c.py  → output/c_items.jsonl, output/c_summary.json
+확장 세트(2026-11-23): 같은 규칙으로 더 만든 문항은 output/c_ext_items.jsonl(+ c_ext_summary.json)에 따로 쓴다.
+  c_items.jsonl(198문항)은 글자 하나 바뀌지 않는다 → 기존 답·채점은 그대로 유효.
+  확장: 경계값 충족(나이·검사 하한 = 기준값 그대로, Mayo 12), JAK 심혈관·악성종양 위험 경로,
+        활성도+이전 치료 동시 미달, 이전 치료 정보 없음(판단 불가), 유지 기준 경계('또는' 한쪽 경로, '그리고' 한쪽 미달, 직장출혈 조건)
 """
 from __future__ import annotations
 
@@ -64,6 +68,9 @@ def activity(k3: dict, mode: str) -> tuple[str, str] | None:
         return (f"PUCAI {v + 5}", f"PUCAI {v + 5} > {v}") if mode == "pass" else (f"PUCAI {v}", f"PUCAI {v}는 {v} 초과가 아님")
     if s == "Mayo+Endo":
         lo, endo = int(k3["Mayo"][0]), int(k3["내시경"])
+        if mode == "top":  # 확장: 범위 위 끝 (6~12의 12)
+            hi = int(k3["Mayo"][1])
+            return f"Mayo score {hi}, 내시경 subscore 3", f"Mayo {hi}(6~{hi} 범위 안) 그리고 내시경 3 ≥ {endo}"
         if mode == "pass":
             return f"Mayo score {lo}, 내시경 subscore {endo}", f"Mayo {lo}(6~12) 그리고 내시경 {endo} ≥ {endo}"
         return f"Mayo score {lo - 1}, 내시경 subscore {endo}", f"Mayo {lo - 1} < {lo}"
@@ -132,11 +139,52 @@ def maintenance(kE: dict, ok: bool) -> tuple[str, str] | None:
     return None
 
 
+def maintenance_edge(kE: dict) -> list[tuple[str, str, str, str]]:
+    """확장: 유지 기준의 경계·결합 경로. (접미사, 판정, 사례 문장, 이유). 숫자는 모두 채점 열쇠에서 계산한다."""
+    k, t = kE["종류"], kE.get("시점", "평가 시점")
+    out = []
+    if k in ("CDAI", "PCDAI") and kE.get("결합") == "또는":
+        A, R = kE["절대 감소"], kE["상대 감소(%)"]
+        step = 1 if k == "CDAI" else 2.5
+        b = 400 if k == "CDAI" else 60  # 절대 감소 A가 b의 R% 미만이 되도록 큰 투여 전 점수
+        assert A / b * 100 < R
+        a = b - A
+        out.append(("abs", "예", f"투여 전 {k} {b:g}, {t} 평가 {k} {a:g}",
+                    f"{A:g}점({A / b * 100:.1f}%) 감소 → {R:g}% 미만이지만 {A:g}점 이상이므로 인정('또는')"))
+        a2 = b - (A - step)
+        out.append(("abs-miss", "아니오", f"투여 전 {k} {b:g}, {t} 평가 {k} {a2:g}",
+                    f"{A - step:g}점({(A - step) / b * 100:.1f}%) 감소 → {A:g}점 미만이고 {R:g}% 미만"))
+        if k == "CDAI":  # 상대 감소 정확히 R%, 절대 감소는 A 미만
+            b3 = 240
+            a3 = b3 - b3 * R / 100
+            assert b3 - a3 < A
+            out.append(("rel", "예", f"투여 전 {k} {b3:g}, {t} 평가 {k} {a3:g}",
+                        f"{b3 - a3:g}점({R:g}%) 감소 → {A:g}점 미만이지만 {R:g}% 이상이므로 인정('또는')"))
+    elif k == "Mayo" and kE.get("결합") == "그리고":
+        R, A = kE["상대 감소(%)"], kE["절대 감소"]
+        rb = kE["직장출혈"]
+        assert (R, A, rb["절대 감소"], rb["또는 점수"]) == (30, 3, 1, [0, 1]), "Mayo 유지 기준이 바뀜: 사례 숫자 다시 계산 필요"
+        out.append(("rb-stay2", "아니오", f"투여 전 Mayo score 10(직장출혈 subscore 2), {t} 평가 Mayo score 7(직장출혈 subscore 2)",
+                    "3점(30%) 감소는 충족하지만 직장출혈 점수가 줄지 않았고 0~1점도 아님 → 불인정"))
+        out.append(("rb-stay1", "예", f"투여 전 Mayo score 10(직장출혈 subscore 1), {t} 평가 Mayo score 7(직장출혈 subscore 1)",
+                    "3점(30%) 감소, 직장출혈 점수는 줄지 않았지만 1점(0~1점)이므로 인정"))
+        out.append(("pct-miss", "아니오", f"투여 전 Mayo score 12(직장출혈 subscore 3), {t} 평가 Mayo score 9(직장출혈 subscore 2)",
+                    "3점 감소지만 25%로 30% 미만 → 불인정('그리고')"))
+    elif k == "DAIBD":
+        A = kE["절대 감소"]
+        out.append(("edge", "예", f"투여 전 DAIBD 80, {t} 평가 DAIBD {80 - A:g}", f"{A:g}점 감소 → {A:g}점 이상 (경계)"))
+    elif k == "fistula":
+        R = kE["상대 감소(%)"]
+        out.append(("edge", "예", f"투여 전 배농 누공 6개, {t} 평가 누공 {6 - round(6 * R / 100)}개", f"누공 {R:g}% 감소 → {R:g}% 이상 (경계)"))
+    # PUCAI: '기준보다 20점 감소'의 '기준'을 두 가지로 읽을 수 있어 경계 사례를 만들지 않는다 (maintenance() 주석)
+    return out
+
+
 # ---------------------------------------------------------------- 사례 만들기
 
 
-def make(keys, names, rows) -> list[dict]:
-    out = []
+def make(keys, names, rows) -> tuple[list[dict], list[dict]]:
+    out, ext_out = [], []
     seen_maint_missing: set = set()
     for did, k in keys.items():
         if "G3" not in k or "G4" not in k:
@@ -155,7 +203,8 @@ def make(keys, names, rows) -> list[dict]:
         # 소분자제제(JAK·Ozanimod)는 체크리스트에 '임신 가능성이 있는 여성 투여 불가·보류'가 있으므로 남성 사례만 쓴다
         sex = "남성" if (r["drug_class"] == "소분자제제" or len(out) % 2 == 0) else "여성"
 
-        def case(ctype, gate, verdict, why, *, age=None, act="pass", pr="pass", extra=(), lab_over=None, anc=3000, alc=1500, trap="", maint=None):
+        def case(ctype, gate, verdict, why, *, age=None, act="pass", pr="pass", extra=(), lab_over=None, anc=3000, alc=1500, trap="", maint=None,
+                 ext=False):
             a = age if age is not None else base_age
             parts = [f"{a}세 {sex}"]
             if fistula:
@@ -168,7 +217,7 @@ def make(keys, names, rows) -> list[dict]:
                 ac = activity(k["G3"], act)
                 if ac:
                     parts.append(ac[0])
-                parts.append(prior(k["G4"], pr, r["disease"], ped)[0])
+                parts.append("이전 치료 내역은 이 사례에 제시되지 않았다" if pr == "missing" else prior(k["G4"], pr, r["disease"], ped)[0])
                 parts += list(extra)
                 if labs:
                     hb = lab_over if lab_over is not None else 12.0
@@ -177,11 +226,12 @@ def make(keys, names, rows) -> list[dict]:
                 q = f"[{name}] " + ", ".join(parts) + ". " + plan + OTHER_CHECKS + " " + ASK_START
             else:
                 q = f"[{name}] " + ", ".join(parts) + f". 이 약으로 급여 인정을 받아 투여 중이다. {maint}. 유지요법이 계속 인정되는가? (예 / 아니오 / 판단 불가 중 하나와 이유)"
-            out.append({
+            (ext_out if ext else out).append({
                 "id": f"C-{did}-{ctype}", "type": "C", "gate": gate, "기준": "환자 판정", "drug_id": did,
                 "drug_class": r["drug_class"], "drug_name": name, "question": q,
                 "answer": {"정답": verdict, "채점": {"판정": verdict, "결정 기준": gate, "이유": why, "함정": trap}, "형식": "판정"},
-                "원문": f"A형 채점 열쇠({did}) 기준으로 코드가 판정", "source_page": page, "짝키": f"{did}|C"})
+                "원문": f"A형 채점 열쇠({did}) 기준으로 코드가 판정", "source_page": page, "짝키": f"{did}|C",
+                **({"세트": "확장 2026-11-23"} if ext else {})})
 
         # 1) 기본 사례: 모든 조건 충족 (경계값)
         trap = "기준혼동(TNF): 비-TNF 약인데 TNF 실패를 요구하면 틀림" if en not in TNF else ""
@@ -247,17 +297,61 @@ def make(keys, names, rows) -> list[dict]:
                     seen_maint_missing.add(k["E"]["종류"])
                     case("maint-missing", "유지 기준", "판단 불가", "평가 결과가 제시되지 않아 유지 기준 충족 여부를 판단할 수 없음",
                          maint=f"{t} 평가 결과는 이 사례에 제시되지 않았다")
-    return out
+
+        # ------------------------------------------------ 확장 세트 (c_ext_items.jsonl)
+        X = dict(extra=extra, ext=True)
+        # x1) 나이 경계 충족: 만 N세 이상의 N세
+        if age_min and not ped:
+            case("x-age-edge", "나이", "예", f"만 {age_min}세 이상 → {age_min}세는 충족 (경계)", age=age_min, **X)
+        # x2) 검사 하한 경계 충족: 기준값 그대로 ('이상')
+        for lab, kw in (("hb", "lab_over"), ("anc", "anc"), ("alc", "alc")):
+            kk = labs.get("G6-" + lab)
+            if kk:
+                assert kk["비교"] == "이상", (did, lab, kk)
+                v = kk["값"] if lab == "hb" else int(kk["값"])
+                col = {"hb": "Hb", "anc": "ANC", "alc": "ALC"}[lab]
+                case(f"x-{lab}-edge", "검사 하한", "예", f"{col} {kk['값']:g} {kk['단위']} 이상 → 기준값 그대로는 충족 (경계)", **{kw: v}, **X)
+        # x3) Mayo 범위 위 끝
+        if k["G3"].get("척도") == "Mayo+Endo":
+            case("x-act-top", "활성도", "예", activity(k["G3"], "top")[1], act="top", **X)
+        # x4) 활성도 미달 + 이전 치료 부족 (두 조건 동시)
+        if k["G3"].get("척도"):
+            case("x-act-prior", "활성도+이전 치료", "아니오",
+                 activity(k["G3"], "fail")[1] + "; " + prior(k["G4"], "one", r["disease"], ped)[1], act="fail", pr="one", **X)
+        # x5) 이전 치료 정보 없음 → 판단 불가
+        case("x-prior-missing", "이전 치료", "판단 불가", "이전 치료 내역이 제시되지 않아 보편적 치료 실패 여부를 판단할 수 없음", pr="missing", **X)
+        # x6) JAK: 65세 미만이어도 심혈관·악성종양 위험이면 생물학제제 실패가 필요
+        if jak:
+            CV, MAL = "심혈관계 고위험군(5년 전 심근경색 병력)", "악성 종양 위험군(3년 전 대장암 수술)"
+            BIO = "아달리무맙(TNF 억제제)에 적절한 반응이 없었다"
+            case("x-cv-nobio", "고령·고위험", "아니오", "심혈관계 고위험군은 기존 생물학제제에 반응 없거나 내약성 없는 경우에만",
+                 extra=extra + (CV,), ext=True, trap="65세 미만이라도 고위험 조항 적용")
+            case("x-malig-nobio", "고령·고위험", "아니오", "악성 종양 위험군은 기존 생물학제제에 반응 없거나 내약성 없는 경우에만",
+                 extra=extra + (MAL,), ext=True)
+            case("x-cv-biofail", "고령·고위험", "예", "심혈관계 고위험군이지만 생물학제제(아달리무맙) 실패 이력 있음",
+                 extra=(BIO, CV), ext=True)
+        # x7) 유지 기준 경계·결합 경로
+        if "E" in k:
+            for suf, v, txt, why in maintenance_edge(k["E"]):
+                case(f"x-maint-{suf}", "유지 기준", v, why, maint=txt, ext=True)
+    return out, ext_out
 
 
 def main() -> int:
     keys, names, rows = load()
-    items = make(keys, names, rows)
-    ids = [i["id"] for i in items]
+    items, ext = make(keys, names, rows)
+    ids = [i["id"] for i in items + ext]
     assert len(ids) == len(set(ids)), "id 중복"
-    qs = [i["question"] for i in items]
-    assert len(qs) == len(set(qs)), "질문 중복"
+    qs = [i["question"] for i in items + ext]
+    assert len(qs) == len(set(qs)), "질문 중복 (기존·확장 세트 사이 포함)"
     (OUT / "c_items.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
+    (OUT / "c_ext_items.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in ext), encoding="utf-8")
+    esumm = {"문항": len(ext), "판정별": dict(Counter(i["answer"]["정답"] for i in ext)),
+             "결정 기준별": dict(Counter(i["gate"] for i in ext)), "사례 종류별": dict(Counter(i["id"].split("-x-")[1] for i in ext)),
+             "약·적응증 행": len({i["drug_id"] for i in ext}), "만든 날": "2026-11-23",
+             "API": "사용 안 함 (A형 채점 열쇠로 코드가 판정)", "기존 세트": "c_items.jsonl (바뀌지 않음)"}
+    (OUT / "c_ext_summary.json").write_text(json.dumps(esumm, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("확장:", json.dumps(esumm, ensure_ascii=False))
     summ = {"문항": len(items), "판정별": dict(Counter(i["answer"]["정답"] for i in items)),
             "결정 기준별": dict(Counter(i["gate"] for i in items)),
             "함정 문항": sum(1 for i in items if i["answer"]["채점"]["함정"]),

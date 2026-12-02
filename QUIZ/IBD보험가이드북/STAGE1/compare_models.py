@@ -20,15 +20,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import eval_a as E  # noqa: E402
 import risk_analysis as R  # noqa: E402
+from common import read_jsonl_by_id as jl  # noqa: E402
 
 OUT, EV = HERE / "output", HERE / "eval_out"
 MODELS = ["gpt-5.6-terra", "claude-opus-5-5", "qwen3-14b-bf16"]  # qwen3-14b-bf16: 서버 vLLM 원본 정밀도 (2026-11-16 추가)
 ARMS = {"llm": "기본 AI", "agent": "에이전트"}
 SCORE = E.SCORE
-
-
-def jl(p: Path) -> dict:
-    return {r["id"]: r for r in (json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip())} if p.exists() else {}
 
 
 def sign_p(better: int, worse: int) -> float | None:

@@ -29,6 +29,7 @@ from pathlib import Path
 S1 = Path(__file__).resolve().parent
 sys.path.insert(0, str(S1))
 import eval_a as E  # noqa: E402  (answer_body, NOT_WRITTEN: 채점과 같은 답 본문 규칙)
+from common import read_jsonl as jl  # noqa: E402
 
 CORPUS = S1.parents[2] / "data" / "RAG" / "IBD_insurance_guide_2024.jsonl"
 OUT, EV = S1 / "output", S1 / "eval_out"
@@ -36,10 +37,6 @@ N_MATCH, TAIL = 8, 30
 COND_WORDS = ["내약성", "금기", "부작용", "중단"]
 RUNS = {"A": ("llm_gpt-5.6-terra", "agent_gpt-5.6-terra", "a_items.jsonl"),
         "A2": ("a2_llm_gpt-5.6-terra", "a2_agent_gpt-5.6-terra", "a2_items.jsonl")}
-
-
-def jl(p):
-    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 
 def norm(s: str) -> str:

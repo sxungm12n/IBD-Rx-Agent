@@ -26,14 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import eval_claude_batch as B  # noqa: E402  (지시문·문항·발췌·폴더 규칙을 Claude 실험과 공유)
-
-THINK = re.compile(r"<think>.*?</think>", re.S)
-
-
-def strip_think(text: str) -> str:
-    """생각 부분을 뗀 답. Qwen3 채팅 틀은 '<think>'를 프롬프트 쪽에 넣으므로, 출력에는 닫는 '</think>'만 있다.
-    그래서 마지막 '</think>' 뒤만 답으로 본다(여는 태그가 있어도 같은 결과)."""
-    return (text.rsplit("</think>", 1)[-1] if "</think>" in text else THINK.sub("", text)).strip()
+from common import strip_think  # noqa: E402  (eval_local_cuda가 M.strip_think로 씀)
 
 
 def plan(a, label: str) -> list[dict]:

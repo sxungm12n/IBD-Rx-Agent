@@ -1,0 +1,9 @@
+Llama-3.1-8B-Instruct | 서버 준비 116초 | 답: [1/1] C-IFX-IV-CD-adult-base X 48.79s 
+gpt-oss-20b | 서버 준비 121초 | 답: [1/1] C-IFX-IV-CD-adult-base O 64.8s 
+Qwen3-14B | 서버 준비 141초 | 답: [1/1] C-IFX-IV-CD-adult-base O 67.35s 
+Qwen3-30B-A3B-Instruct-2507 | 서버 준비 276초 | 답: [1/1] C-IFX-IV-CD-adult-base X 96.43s 
+Qwen3-32B | 서버 준비 387초 | 답: [1/1] C-IFX-IV-CD-adult-base O 76.21s 
+gemma-3-27b-it | 서버 준비 411초 | 답: [1/1] C-IFX-IV-CD-adult-base X 826.75s LLMError: judge: JSON을 읽지 못함: Expecting ',' delimiter: line 22 column 6 (char 506)
+medgemma-27b-text-it | 서버 준비 311초 | 답: [1/1] C-IFX-IV-CD-adult-base X 795.1s LLMError: judge: JSON을 읽지 못함: Expecting ',' delimiter: line 62 column 4 (char 1211)
+EXAONE-4.0-32B | 서버 준비 251초 | 답: [1/1] C-IFX-IV-CD-adult-base X 2701.68s LLMError: frame: LLM 호출 실패 (APITimeoutError: Request timed out.)
+DONE

@@ -4,12 +4,11 @@
 """
 import json, re, collections
 from pathlib import Path
+from common import read_jsonl as jl
 
-S1 = Path("/Users/limseongmin/IBD Rx Agent/QUIZ/IBD보험가이드북/STAGE1")
+S1 = Path(__file__).resolve().parent
 OUT, EV = S1 / "output", S1 / "eval_out"
 
-def jl(p):
-    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 def pages(sp):
     """'p.20; p.23; p.35' / 'p.21~27' → 정수 쪽 목록"""

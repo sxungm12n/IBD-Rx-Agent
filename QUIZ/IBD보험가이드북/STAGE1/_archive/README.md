@@ -7,6 +7,9 @@
 | `scripts/compare_v2.py` | `STAGE1/` | v1과 v2·v2.1 채점 비교 (2026-11-10). 결과는 `eval_out/regrade_v2_compare.txt`, `eval_out/regrade_v21_compare.txt` |
 | `scripts/rebuild_20261110_state.py` | 새로 만듦 | 위 비교를 다시 돌리기 위한 11-10 상태 복원 (아래) |
 | `scripts/progress.py` | `STAGE1/` | 2026-11-12 실행의 진행 상황 확인용 일회용 스크립트. 없는 `run_*.sh`를 찾고 문항 수가 그때 값으로 고정됨 |
+| `scripts/run_qwen_loop.sh`·`run_qwen_loop.bash` | `STAGE1/` | 2026-11-23 Qwen 루프 실행기(zsh·bash). 2026-11-24 `run_loops.bash`로 일반화됨. 끝날 때 vLLM 엔진이 남는 문제가 있음 (2026-11-30 옮김) |
+| `scripts/run_chain.sh`·`run_chain2.sh` | `STAGE1/` | 2026-11-23 실행 순서를 잇는 일회용 스크립트. 그때의 프로세스 번호가 박혀 있음 (2026-11-30 옮김) |
+| `scripts/loop_status.sh` | `STAGE1/` | 위 실행의 진행 상황을 1분마다 남기던 스크립트. 옛 로그 이름을 찾음 (2026-11-30 옮김) |
 | `backup_20261112_scripts/` | `STAGE1/output/_backup_20261112/scripts/` | 2026-11-12 시점 스크립트 사본 (지금은 없는 `generate.py` 포함). 같은 폴더의 문항 백업은 그대로 둠 |
 | `eval_out/test/` | `STAGE1/eval_out/test/` | 2026-10-27 형식 시험 실행 결과 |
 | `README_STAGE1_20261027.md` | `STAGE1/README.md` | 2026-10-27판 설명서 (v1 채점 기준). 2026-11-15에 지금 방법으로 새로 씀 |

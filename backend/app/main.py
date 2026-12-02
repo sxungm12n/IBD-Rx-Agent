@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.agent.router import router as agent_router
 from app.filtering import router as eligibility_router
 from app.rag.errors import GuideNotReady
 from app.rag.pipeline import guide_service
@@ -48,6 +49,7 @@ app.add_middleware(
 app.include_router(eligibility_router)
 app.include_router(guide_router)
 app.include_router(stage_router)
+app.include_router(agent_router)
 
 
 @app.get("/api/health")

@@ -34,6 +34,7 @@ import app.rag.pipeline as pipeline  # noqa: E402
 from app.rag.config import ANSWER_K, EMBEDDING_MODEL, embeddings_path, openai_api_key  # noqa: E402
 from app.rag.errors import GuideError  # noqa: E402
 from app.rag.pipeline import Engine  # noqa: E402
+from common import read_jsonl as jl  # noqa: E402
 
 STALL_SECONDS = 300  # 한 문항이 이보다 오래 걸리면 어디서 멈췄는지 로그에 남기고 끝낸다 (다시 돌리면 이어서)
 _client = None
@@ -58,10 +59,6 @@ pipeline.embed_query = embed_query_with_timeout
 
 TYPES = {"A": "a_items.jsonl", "A2": "a2_items.jsonl", "C": "c_items.jsonl", "D": "d_items.jsonl"}
 OUT_DIR = HERE / "eval_out" / "csv_rag"
-
-
-def jl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def source_dict(passage) -> dict:

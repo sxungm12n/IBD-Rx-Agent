@@ -1,0 +1,1 @@
+{"id": "C-IFX-IV-CD-adult-base", "type": "C", "gold": {"정답": "예", "채점": {"판정": "예", "결정 기준": "전체", "이유": "모든 급여 조건 충족: CDAI 220 ≥ 220; 보편적 치료 2가지 이상에 반응 없음", "함정": ""}, "형식": "판정"}, "pred": null, "correct": false, "seconds": 2701.68, "error": "LLMError: frame: LLM 호출 실패 (APITimeoutError: Request timed out.)", "raw": [], "out_tokens": [], "result": null}

@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 import eval_a as E  # noqa: E402
 import quote_check as Q  # noqa: E402
 import risk_analysis as R  # noqa: E402
+from common import read_jsonl_by_id as jl  # noqa: E402
 
 OUT, EV = HERE / "output", HERE / "eval_out"
 MODELS = ["gpt-5.6-terra", "claude-opus-5-5", "qwen3-14b-bf16"]
@@ -89,10 +90,6 @@ def key_pages(it):
     if it["type"] == "C" or g in CRIT_GATES or it["기준"].startswith("금기(체크"):
         return crit or sp
     return sp
-
-
-def jl(p: Path) -> dict:
-    return {r["id"]: r for r in (json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip())} if p.exists() else {}
 
 
 def retrieved(ans):
