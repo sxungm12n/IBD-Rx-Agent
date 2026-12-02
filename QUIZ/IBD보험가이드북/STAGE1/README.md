@@ -1,6 +1,48 @@
 # STAGE1 — IBD 보험가이드북 급여 기준 평가
 
-> 2026-11-16 기준. 2026-11-15판은 `_archive/README_STAGE1_20261115.md`, 2026-10-27판 README는 `_archive/README_STAGE1_20261027.md`에 보관했다. 그때 설명한 v1 채점과 `human_check.csv`는 지금 결과에 쓰지 않는다(7절).
+## 지금 구조 (2026-12-02)
+
+연구 계획과 결정은 [RESEARCH_PLAN.md](RESEARCH_PLAN.md), 속도 측정 계획은 [SPEED_PLAN.md](SPEED_PLAN.md).
+로컬 모델 실험은 **모델만 바꾸고 프롬프트, 문항, 채점, 설정은 모두 같다.** 모델 목록과 공통 설정은 `models.py` 한 곳에 있다.
+
+```bash
+# 로컬 모델 실험 (STAGE1 폴더에서, GPU 0 A100)
+.venv_rag/bin/python run_screen.py --dry                                    # 계획만 보기
+.venv_rag/bin/python run_screen.py --models all --methods llm               # 기본 AI, 8개 모델
+.venv_rag/bin/python run_screen.py --models Qwen3-14B --methods all --limit 2   # 시험 실행
+```
+
+| 묶음 | 파일 | 하는 일 |
+| --- | --- | --- |
+| 설정 | `models.py` | 로컬 모델 8개(HF ID, revision, 추론 파서)와 공통 설정 |
+| | `common.py` | 여러 스크립트가 쓰는 공통 함수 (jsonl 읽기, 생각 글 떼기 등) |
+| 문항 만들기 (API 없음) | `make_a.py`, `make_a2.py`, `make_c.py`, `make_d.py` | CSV 44행에서 문항과 정답을 코드로 만든다 → `output/` |
+| 로컬 실행 | `run_screen.py` | 실행 입구. 모델마다 서버 → 방법들 → C/D 채점 → 서버 끄기 |
+| | `local_server.py` | vLLM 서버 띄우기/끄기 (`speed_bench.py serve` 사용) |
+| | `eval_baselines.py` | 기본 AI(llm-same), 단순 RAG(agent), CSV RAG(csvrag) |
+| | `run_agent_tune.py` | 단계형 에이전트 (`backend/app/agent`) |
+| API 실행 (승인 후) | `eval_a.py`, `eval_claude_batch.py`, `eval_csvrag_batch.py`, `teacher_loop.py` | gpt, Claude 답과 선생–학생 루프 |
+| | `run_local_batch.py`, `run_loops.bash` | 루프 실험의 로컬 Qwen 답 채우기 |
+| 속도 | `speed_bench.py`, `run_speed_local.bash` | 1문항씩 속도 측정, `serve`로 서버 띄우기 |
+| 채점 | `score_cases.py` | C/D형 코드 채점 (무료) |
+| | `regrade_v2.py`, `regrade_v2_batch.py` | A/A2형 LLM 채점자 v2.1 (gpt-6-sol, 유료) |
+| | `agent_to_answers.py` | 에이전트 A/A2 답을 채점 입력으로 변환 |
+| 분석 (API 없음) | `analyze_errors.py`, `compare_models.py`, `error_analysis_models.py`, `findings_by_model.py`, `risk_analysis.py`, `quote_check.py`, `simulate_retrieval.py`, `sensitivity_additions.py`, `make_result_charts.py` | 저장된 결과로 표, 그림, 오답 분석 |
+| 검수표 | `make_review_xlsx.py`, `make_clinician_checklist.py`, `make_csv_review.py`, `make_judge_check.py` | 임상의와 연구자 검수용 파일 |
+| 검색 | `csv_rag_retrieve.py` | CSV RAG 검색 결과 저장 (`eval_out/csv_rag/`) |
+
+| 폴더 | 내용 |
+| --- | --- |
+| `output/` | 문항 (튜닝용 a/a2/c/d_items.jsonl 380문항, 평가용 확장 문항) |
+| `eval_out/` | 실행 결과. 폴더 이름 규칙 `<유형 접두사><방법>_<대상>` (목록: [eval_out/INDEX.md](eval_out/INDEX.md), 새 결과 뒤 `python3 make_eval_index.py`로 다시 만듦) |
+| `eval_out/agent/` | 단계형 에이전트 결과 (문항마다 LLM 원래 출력, 시간 기록 포함) |
+| `eval_out/screen/` | `run_screen.py` 모델별 요약 |
+| `logs/` | 실행 로그. 2026-11 이전 것은 `logs/2026-11/` |
+| `_archive/` | 지난 계획 문서(`docs/`), 대체된 스크립트(`scripts/`), 예전 README |
+
+---
+
+> 아래는 2026-11-16 기준 설명이다 (API 모델 실험 중심). 2026-11-15판은 `_archive/README_STAGE1_20261115.md`, 2026-10-27판 README는 `_archive/README_STAGE1_20261027.md`에 보관했다. 그때 설명한 v1 채점과 `human_check.csv`는 지금 결과에 쓰지 않는다(7절).
 
 ## 한눈에
 
@@ -20,7 +62,7 @@
 
 문항과 정답은 모두 코드가 `data/IBD보험가이드북.csv`(44행)에서 만든다. LLM은 문항을 만들지 않는다.
 
-**API를 쓰는 단계:** 답 받기(`eval_a.py` gpt-5.6-terra, `eval_claude_batch.py` Claude)와 A·A2형 채점(`regrade_v2.py`·`regrade_v2_batch.py`, gpt-6-sol). 나머지는 모두 API 없이 돈다(내 Mac의 공개 모델 `eval_local_mlx.py`도 요금 없음). API 단계는 연구자가 실행을 승인할 때만 돌리고, 돌리기 전에 호출 수·비용을 보고한다. 2026-11-16부터 새 실험은 **배치 API**(요금 절반, 요청 내용은 일반 호출과 같음)로 돌린다.
+**API를 쓰는 단계:** 답 받기(`eval_a.py` gpt-5.6-terra, `eval_claude_batch.py` Claude)와 A·A2형 채점(`regrade_v2.py`·`regrade_v2_batch.py`, gpt-6-sol). 나머지는 모두 API 없이 돈다(내 Mac의 공개 모델 `_archive/scripts/eval_local_mlx.py`도 요금 없음). API 단계는 연구자가 실행을 승인할 때만 돌리고, 돌리기 전에 호출 수·비용을 보고한다. 2026-11-16부터 새 실험은 **배치 API**(요금 절반, 요청 내용은 일반 호출과 같음)로 돌린다.
 
 ## 실행 순서 (`IBD보험가이드북` 폴더에서)
 
@@ -38,7 +80,7 @@ python3 STAGE1/score_cases.py --run c_agent_gpt-5.6-terra --items STAGE1/output/
 python3 STAGE1/analyze_errors.py && python3 STAGE1/simulate_retrieval.py && python3 STAGE1/sensitivity_additions.py
 ```
 
-유형별 전체 명령은 `RUN_PLAN.md`에 있다. 실행 폴더 이름은 `<유형>_<대상>_gpt-5.6-terra`이고, A형만 유형 접두사가 없다(`llm_gpt-5.6-terra`, `agent_gpt-5.6-terra`).
+유형별 전체 명령은 `_archive/docs/RUN_PLAN.md`에 있다. 실행 폴더 이름은 `<유형>_<대상>_gpt-5.6-terra`이고, A형만 유형 접두사가 없다(`llm_gpt-5.6-terra`, `agent_gpt-5.6-terra`).
 
 ## 1. 문항 만들기 (API 없음)
 
@@ -198,10 +240,10 @@ python3 STAGE1/make_a.py
 | --- | --- | --- | --- |
 | `eval_claude_batch.py` | Claude 답 받기: `build`(요청 파일만, 무료) → `submit --yes`(과금) → `status` → `fetch` | Anthropic Message Batches · `.venv_claude` | `eval_out/<유형>_<대상>_claude-opus-5-5/answers.jsonl`, 요청·원본·실측 비용 `eval_out/claude_batch/<tag>/` |
 | `regrade_v2_batch.py` | `regrade_v2.py`와 같은 v2.1 채점을 배치로: `build --job run:items` → `submit --yes` → `status` → `fetch` | OpenAI Batch · gpt-6-sol · `.venv_claude` | `graded_v21.jsonl`(regrade_v2와 같은 모양), `eval_out/openai_batch/<tag>/` |
-| `eval_local_mlx.py` | 내 Mac(Apple 칩)에서 공개 모델로 답 받기. 기본 `mlx-community/Qwen3-14B-4bit` | 요금 없음 · `.venv_mlx`(mlx-lm) | `eval_out/<유형>_<대상>_qwen3-14b-4bit/`, 실행 기록 `eval_out/local_mlx/` |
-| `eval_local_cuda.py` (+ `run_qwen_cuda.sh`) | NVIDIA GPU에서 원본 `Qwen/Qwen3-14B`(bf16)로 답 받기. `eval_local_mlx.py`와 같은 문항·지시문·샘플링, 엔진만 vLLM. `run_qwen_cuda.sh`는 모델 다운로드→실행을 하고 진행을 `logs/`(STATUS.txt·qwen_cuda.log·eval.log)에 남김. 기본 GPU 1번(`GPU=0 ./run_qwen_cuda.sh`로 변경). 이 서버는 nvcc·ninja가 없어 `VLLM_USE_FLASHINFER_SAMPLER=0` 필요 | 요금 없음 · `.venv_cuda`(Python 3.12, vllm) | `eval_out/<유형>_<대상>_qwen3-14b-bf16/`, 실행 기록 `eval_out/local_cuda/` |
+| `_archive/scripts/eval_local_mlx.py` | 내 Mac(Apple 칩)에서 공개 모델로 답 받기. 기본 `mlx-community/Qwen3-14B-4bit` | 요금 없음 · `.venv_mlx`(mlx-lm) | `eval_out/<유형>_<대상>_qwen3-14b-4bit/`, 실행 기록 `eval_out/local_mlx/` |
+| `_archive/scripts/eval_local_cuda.py` (+ `_archive/scripts/run_qwen_cuda.sh`) | NVIDIA GPU에서 원본 `Qwen/Qwen3-14B`(bf16)로 답 받기. `_archive/scripts/eval_local_mlx.py`와 같은 문항·지시문·샘플링, 엔진만 vLLM. `_archive/scripts/run_qwen_cuda.sh`는 모델 다운로드→실행을 하고 진행을 `logs/`(STATUS.txt·qwen_cuda.log·eval.log)에 남김. 기본 GPU 1번(`GPU=0 ./run_qwen_cuda.sh`로 변경). 이 서버는 nvcc·ninja가 없어 `VLLM_USE_FLASHINFER_SAMPLER=0` 필요 | 요금 없음 · `.venv_cuda`(Python 3.12, vllm) | `eval_out/<유형>_<대상>_qwen3-14b-bf16/`, 실행 기록 `eval_out/local_cuda/` |
 | `csv_rag_retrieve.py` · `eval_csvrag_batch.py` | CSV-RAG: CSV 44행을 청크로 같은 BM25·임베딩·리랭커 검색(`.venv_rag`, Mac MPS) → gpt-5.6-terra 배치로 답. `--arm llm-same`은 발췌 없는 기본 AI를 RAG와 같은 지시문 틀로(`eval_claude_batch.no_rag_prompt`) | 배치 과금 | `eval_out/csv_rag/`, `eval_out/<유형>_{csvrag,llm-same}_gpt-5.6-terra/` |
-| `teacher_loop.py` | 선생–학생 검토·재검색 루프(설계 `TEACHER_LOOP_PLAN.md`, 지시문 점검 `PROMPT_REVIEW.md`). 조건 `--arm self·opus·route·reask`, `--source pdf·csv`, `--student gpt·qwen`. 일반 선생 지시문(해시 60e30c0dc140), 맞춤 지시문은 `_archive/`에 보관 | 배치 과금(gpt·Opus), qwen은 로컬 | `eval_out/teacher_loop[_qwen3-14b-bf16]/<조건>/`, `eval_out/<유형>_loop-<조건>_<학생>/` |
+| `teacher_loop.py` | 선생–학생 검토·재검색 루프(설계 `_archive/docs/TEACHER_LOOP_PLAN.md`, 지시문 점검 `_archive/docs/PROMPT_REVIEW.md`). 조건 `--arm self·opus·route·reask`, `--source pdf·csv`, `--student gpt·qwen`. 일반 선생 지시문(해시 60e30c0dc140), 맞춤 지시문은 `_archive/`에 보관 | 배치 과금(gpt·Opus), qwen은 로컬 | `eval_out/teacher_loop[_qwen3-14b-bf16]/<조건>/`, `eval_out/<유형>_loop-<조건>_<학생>/` |
 | `run_local_batch.py` (+ `run_loops.bash`) | `--student qwen` 루프의 로컬 배치를 Qwen3-14B로 채움(vLLM bf16, Mac은 `--engine mlx`). `run_loops.bash`는 answerer·reviewer·발췌 출처를 골라 init→next→submit→fetch→finalize를 끝까지 돌리고, Qwen이 필요하면 vLLM 러너를 띄웠다 끔 | 요금 없음(opus 선생만 과금) | `batches/<이름>/results_local.jsonl` |
 | `compare_models.py` | 모델별 정확도·짝 비교·안전 오답 표 (gpt-5.6-terra · claude-opus-5-5 · qwen3-14b-bf16) | 없음 | `eval_out/모델비교.md` |
 | `findings_by_model.py` | gpt로 정리한 발견(기준 혼동·축약·빠뜨린 약·안전 오답)을 같은 규칙으로 모델마다 계산. gpt 값이 기존 보고서와 같게 나와야 한다 | 없음 | `eval_out/모델별발견.json`·`.md` |
@@ -214,7 +256,7 @@ cd STAGE1
 .venv_claude/bin/python eval_claude_batch.py build --tag full --dry      # 개수·예상 비용만 (무료)
 .venv_claude/bin/python eval_claude_batch.py fetch --tag full            # 끝난 배치 결과 받기 (무료)
 .venv_claude/bin/python regrade_v2_batch.py build --job agent_claude-opus-5-5:output/a_items.jsonl --dry
-.venv_mlx/bin/python eval_local_mlx.py --types C D --limit 5 --think on  # 내 Mac 파일럿
+.venv_mlx/bin/python _archive/scripts/eval_local_mlx.py --types C D --limit 5 --think on  # 내 Mac 파일럿
 python3 compare_models.py && python3 findings_by_model.py && python3 error_analysis_models.py   # 비교표·오답 원인 (무료)
 ```
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # review loop·대조 조건을 끝까지 자동으로 돌린다 (run_qwen_loop.bash를 일반화, 2026-11-24).
-# init → (next → submit → fetch)를 '할 일 없음'까지 → finalize → report. 채점은 하지 않는다(GPU_SERVER_RUN_PLAN.md 참고).
+# init → (next → submit → fetch)를 '할 일 없음'까지 → finalize → report. 채점은 하지 않는다(_archive/docs/GPU_SERVER_RUN_PLAN.md 참고).
 #
 # 환경 변수
 #   STUDENT   gpt(기본) | qwen | opus        answerer 모델 (코드 이름은 student)
@@ -86,4 +86,4 @@ while true; do
   if [ -n "$RUNNER" ]; then kill -0 "$RUNNER" 2>/dev/null || { say "run_local_batch.py가 멈춤 (logs/qwen_local.log)"; exit 1; }; fi
   sleep 60
 done
-say "루프 끝. 다음: 채점 (GPU_SERVER_RUN_PLAN.md 5단계)"
+say "루프 끝. 다음: 채점 (_archive/docs/GPU_SERVER_RUN_PLAN.md 5단계)"

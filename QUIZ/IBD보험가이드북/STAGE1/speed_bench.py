@@ -45,7 +45,7 @@ SPEED = T.EV / "speed"
 SAMPLE = SPEED / "sample_100.json"
 LOCAL_URL = "http://127.0.0.1:{port}/v1"
 LOCAL_MODEL = "Qwen/Qwen3-14B"
-# run_local_batch.py·eval_local_cuda.py와 같은 샘플링 (생각 켬 / 끔)
+# run_local_batch.py·_archive/scripts/eval_local_cuda.py와 같은 샘플링 (생각 켬 / 끔)
 LOCAL_SAMPLING = {"on": {"temperature": 0.6, "top_p": 0.95, "top_k": 20}, "off": {"temperature": 0.7, "top_p": 0.8, "top_k": 20}}
 LOCAL_MAX_TOKENS = 6000
 CONDS = ["agent", "llm-same", "loop"]
