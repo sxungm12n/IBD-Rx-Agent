@@ -1,0 +1,4 @@
+1문항, 남은 것 1
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5202.06it/s]
+[1/1] C-IFX-IV-CD-adult-base X 826.75s LLMError: judge: JSON을 읽지 못함: Expecting ',' delimiter: line 22 column 6 (char 506)
+C: 0/1 = 0.000

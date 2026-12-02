@@ -48,12 +48,24 @@ class Recording:
 
 
 class LockedScorer:
+    """재랭커를 한 번에 하나씩 쓴다. 스레드(문항)마다 기다린 시간과 계산 시간을 남긴다."""
+
     def __init__(self, scorer) -> None:
-        self.scorer, self.lock = scorer, threading.Lock()
+        self.scorer, self.lock, self.local = scorer, threading.Lock(), threading.local()
+
+    def reset(self) -> None:
+        self.local.times = []
+
+    def times(self) -> list:
+        return getattr(self.local, "times", [])
 
     def scored(self, question, passages):
+        t0 = time.perf_counter()
         with self.lock:
-            return self.scorer.scored(question, passages)
+            t1 = time.perf_counter()
+            out = self.scorer.scored(question, passages)
+        self.times().append({"wait": round(t1 - t0, 3), "compute": round(time.perf_counter() - t1, 3), "n": len(passages)})
+        return out
 
 
 def grade(item: dict, res: dict) -> tuple[object, bool]:
@@ -141,6 +153,8 @@ def main() -> int:
     def run(item: dict) -> dict:
         llm = Recording(OpenAICompatLLM(thinking=a.think == "on", timeout=900))
         agent = Agent(guide, Retriever(guide, scorer), llm)
+        scorer.reset()
+        started = time.strftime("%Y-%m-%dT%H:%M:%S")
         t0 = time.perf_counter()
         try:
             res, err = to_dict(agent.run(item["question"])), None
@@ -149,7 +163,12 @@ def main() -> int:
         pred, ok = grade(item, res) if res else (None, False)
         row = {"id": item["id"], "type": item["type"], "question": item["question"], "gold": item["answer"], "pred": pred, "correct": ok,
                "seconds": round(time.perf_counter() - t0, 2), "error": err, "raw": llm.raw,
-               "out_tokens": [c.out_tokens for c in llm.llm.calls], "result": res}
+               "out_tokens": [c.out_tokens for c in llm.llm.calls], "result": res,
+               # 시간 기록: 문항 시작/끝 시각, LLM 호출마다(단계, 초, 입력·출력 토큰), 재랭커 호출마다(기다림, 계산)
+               "started": started, "ended": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "calls": [vars(c) for c in llm.llm.calls], "llm_seconds": round(sum(c.seconds for c in llm.llm.calls), 2),
+               "rerank": scorer.times(), "rerank_seconds": round(sum(x["compute"] for x in scorer.times()), 2),
+               "rerank_wait": round(sum(x["wait"] for x in scorer.times()), 2)}
         with write, open(out_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         return row
