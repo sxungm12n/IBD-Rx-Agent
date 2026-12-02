@@ -1,5 +1,7 @@
 """새 에이전트(backend/app/agent)를 튜닝용 문항에 돌리고 코드로 채점한다. 평가용(확장) 문항은 돌리지 않는다.
 
+보통은 run_screen.py가 모델마다 서버를 띄우고 run_agent()를 부른다 (모델 목록과 설정은 models.py). 따로 쓸 때:
+
     GPU=0 .venv_rag/bin/python speed_bench.py serve --port 8011 --gpu 0 --prefix-cache   # 따로 띄워 둔다
     CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 RAG_RERANK_DEVICE=cuda \
         .venv_rag/bin/python run_agent_tune.py --name base --types C D --workers 8
@@ -119,25 +121,21 @@ def rescore(name: str) -> int:
     return 0
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--name")
-    ap.add_argument("--rescore", metavar="NAME")
-    ap.add_argument("--types", nargs="+", default=["C", "D"], choices=list(FILES))
-    ap.add_argument("--workers", type=int, default=8)
-    # default = 아무것도 보내지 않고 모델 기본값을 따른다 (2026-12-02 결정: 추론은 모두 모델 기본값)
-    ap.add_argument("--think", choices=["default", "on", "off"], default="default")
-    ap.add_argument("--ids", nargs="*", help="이 문항만")
-    a = ap.parse_args()
-    if a.rescore:
-        return rescore(a.rescore)
+def run_agent(model: str, name: str, *, types=None, workers: int | None = None, think: str | None = None,
+              ids: list[str] | None = None, limit: int | None = None, base_url: str | None = None) -> dict:
+    """떠 있는 서버로 에이전트를 돌리고 유형별 요약을 돌려준다. model은 서버가 띄운 이름(로컬 경로).
+    결과는 eval_out/agent/<name>.jsonl에 문항마다 붙인다 (이미 있는 문항은 건너뜀)."""
+    from models import SETTINGS
 
+    types = types or SETTINGS["types"]
+    workers = workers or SETTINGS["workers_agent"]
+    think = think or SETTINGS["think"]
     items = []
-    for t in a.types:
-        items += [json.loads(l) for l in open(HERE / "output" / FILES[t], encoding="utf-8")]
-    if a.ids:
-        items = [x for x in items if x["id"] in set(a.ids)]
-    out_path = HERE / "eval_out" / "agent" / f"{a.name}.jsonl"
+    for t in types:
+        items += [json.loads(l) for l in open(HERE / "output" / FILES[t], encoding="utf-8")][: limit or None]
+    if ids:
+        items = [x for x in items if x["id"] in set(ids)]
+    out_path = HERE / "eval_out" / "agent" / f"{name}.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if out_path.exists():
@@ -150,9 +148,12 @@ def main() -> int:
     guide = Guide(load_passages())
     scorer = LockedScorer(Reranker())
     write = threading.Lock()
+    llm_kw = {"model": model, "timeout": 900, "thinking": {"on": True, "off": False}.get(think)}
+    if base_url:
+        llm_kw["base_url"] = base_url
 
     def run(item: dict) -> dict:
-        llm = Recording(OpenAICompatLLM(thinking={"on": True, "off": False}.get(a.think), timeout=900))
+        llm = Recording(OpenAICompatLLM(**llm_kw))
         agent = Agent(guide, Retriever(guide, scorer), llm)
         scorer.reset()
         started = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -166,7 +167,7 @@ def main() -> int:
                "seconds": round(time.perf_counter() - t0, 2), "error": err, "raw": llm.raw,
                "out_tokens": [c.out_tokens for c in llm.llm.calls], "result": res,
                # 시간 기록: 문항 시작/끝 시각, LLM 호출마다(단계, 초, 입력·출력 토큰), 재랭커 호출마다(기다림, 계산)
-               "think": a.think, "started": started, "ended": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "think": think, "model": model, "started": started, "ended": time.strftime("%Y-%m-%dT%H:%M:%S"),
                "calls": [vars(c) for c in llm.llm.calls], "llm_seconds": round(sum(c.seconds for c in llm.llm.calls), 2),
                "rerank": scorer.times(), "rerank_seconds": round(sum(x["compute"] for x in scorer.times()), 2),
                "rerank_wait": round(sum(x["wait"] for x in scorer.times()), 2)}
@@ -175,19 +176,48 @@ def main() -> int:
         return row
 
     n = 0
-    with ThreadPoolExecutor(a.workers) as ex:
+    wall0 = time.perf_counter()
+    with ThreadPoolExecutor(workers) as ex:
         for fut in as_completed([ex.submit(run, x) for x in todo]):
             r = fut.result()
             n += 1
             print(f"[{n}/{len(todo)}] {r['id']} {'O' if r['correct'] else 'X'} {r['seconds']}s {r['error'] or ''}", flush=True)
+    wall = round(time.perf_counter() - wall0, 1)
 
     rows = [json.loads(l) for l in open(out_path, encoding="utf-8")]
-    for t in a.types:
+    summary = {"name": name, "model": model, "전체 초": wall, "새로 돈 문항": len(todo), "동시 문항": workers, "생각 모드": think, "유형별": {}}
+    for t in types:
         rs = [r for r in rows if r["type"] == t]
+        if not rs:
+            continue
+        err = sum(r["error"] is not None for r in rs)
         if t in ("A", "A2"):  # 서술형은 여기서 채점하지 않는다 (agent_to_answers.py → regrade_v2_batch.py)
-            print(f"{t}: 답 {sum(r['result'] is not None for r in rs)}/{len(rs)}, 오류 {sum(r['error'] is not None for r in rs)}")
-        elif rs:
-            print(f"{t}: {sum(r['correct'] for r in rs)}/{len(rs)} = {sum(r['correct'] for r in rs) / len(rs):.3f}")
+            summary["유형별"][t] = {"문항": len(rs), "오류": err}
+            print(f"{t}: 답 {len(rs) - err}/{len(rs)}, 오류 {err}")
+        else:
+            ok = sum(bool(r["correct"]) for r in rs)
+            summary["유형별"][t] = {"문항": len(rs), "맞음": ok, "정답률": round(ok / len(rs), 3), "오류": err}
+            print(f"{t}: {ok}/{len(rs)} = {ok / len(rs):.3f}")
+    return summary
+
+
+def main() -> int:
+    import os
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name")
+    ap.add_argument("--rescore", metavar="NAME")
+    ap.add_argument("--types", nargs="+", default=["C", "D"], choices=list(FILES))
+    ap.add_argument("--workers", type=int)
+    # default = 아무것도 보내지 않고 모델 기본값을 따른다 (2026-12-02 결정: 추론은 모두 모델 기본값)
+    ap.add_argument("--think", choices=["default", "on", "off"], default="default")
+    ap.add_argument("--ids", nargs="*", help="이 문항만")
+    ap.add_argument("--limit", type=int, help="유형마다 앞 N문항만 (시험용)")
+    a = ap.parse_args()
+    if a.rescore:
+        return rescore(a.rescore)
+    run_agent(os.environ.get("AGENT_LLM_MODEL", "Qwen/Qwen3-14B"), a.name, types=a.types, workers=a.workers, think=a.think,
+              ids=a.ids, limit=a.limit)
     return 0
 
 

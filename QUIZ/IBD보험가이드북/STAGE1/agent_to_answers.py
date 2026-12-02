@@ -15,28 +15,36 @@ HERE = Path(__file__).resolve().parent
 EV = HERE / "eval_out"
 
 
+def convert(name: str, run: str, model: str = "") -> dict:
+    """eval_out/agent/<name>.jsonl의 A/A2 답을 eval_out/<run>/, eval_out/a2_<run>/ answers.jsonl로 쓴다. 유형별 개수를 돌려준다."""
+    rows = [json.loads(l) for l in open(EV / "agent" / f"{name}.jsonl", encoding="utf-8")]
+    counts = {}
+    for t, folder in (("A", run), ("A2", f"a2_{run}")):
+        out = []
+        for r in rows:
+            if r["type"] != t:
+                continue
+            reply = (r["result"] or {}).get("answer") or "(답 없음: 오류)"
+            out.append({"id": r["id"], "질문": r.get("question"), "reply": reply, "대상": model or r.get("model") or name,
+                        "초": r["seconds"], "생각 모드": r.get("think", "off"), "끝남": r["error"] is None, "오류": r["error"],
+                        "방식": "agent (run_agent_tune.py)"})
+        if not out:
+            continue
+        d = EV / folder
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "answers.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8")
+        counts[folder] = {"문항": len(out), "오류": sum(not x["끝남"] for x in out)}
+        print(f"{folder}: {len(out)}문항 (오류 {counts[folder]['오류']})")
+    return counts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True, help="eval_out/agent/<name>.jsonl")
     ap.add_argument("--run", required=True, help="채점 run 이름 (A2는 앞에 a2_가 붙는다)")
     ap.add_argument("--model", default="", help="대상 모델 이름 (기록용)")
     a = ap.parse_args()
-    rows = [json.loads(l) for l in open(EV / "agent" / f"{a.name}.jsonl", encoding="utf-8")]
-    for t, run in (("A", a.run), ("A2", f"a2_{a.run}")):
-        out = []
-        for r in rows:
-            if r["type"] != t:
-                continue
-            reply = (r["result"] or {}).get("answer") or "(답 없음: 오류)"
-            out.append({"id": r["id"], "질문": r.get("question"), "reply": reply, "대상": a.model or a.name,
-                        "초": r["seconds"], "생각 모드": "off", "끝남": r["error"] is None, "오류": r["error"],
-                        "방식": "agent (run_agent_tune.py)"})
-        if not out:
-            continue
-        d = EV / run
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "answers.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8")
-        print(f"{run}: {len(out)}문항 (오류 {sum(not x['끝남'] for x in out)})")
+    convert(a.name, a.run, a.model)
     return 0
 
 
